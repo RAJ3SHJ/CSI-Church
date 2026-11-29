@@ -81,18 +81,28 @@ class LandingScreen extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // church picture fading into the background, top right
+          // church picture at the top right, faded into the background (no heavy masks)
           Positioned(
             top: 0,
             right: 0,
-            child: ShaderMask(
-              shaderCallback: (r) => const LinearGradient(
-                begin: Alignment.centerRight,
-                end: Alignment.centerLeft,
-                colors: [Colors.white, Colors.transparent],
-              ).createShader(r),
-              blendMode: BlendMode.dstIn,
-              child: Image.asset('assets/images/church.jpg', width: 190, fit: BoxFit.fitWidth),
+            child: SizedBox(
+              width: 190,
+              child: Stack(
+                children: [
+                  Image.asset('assets/images/church.jpg', width: 190, fit: BoxFit.fitWidth),
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          colors: [Color(0xFF5B2C83), Color(0x005B2C83)],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           Padding(
@@ -239,8 +249,7 @@ class LandingScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: Colors.white.withOpacity(0.8), width: 1),
           boxShadow: const [
-            BoxShadow(color: Color(0x66000000), blurRadius: 16, offset: Offset(0, 8)),
-            BoxShadow(color: Color(0x33FFFFFF), blurRadius: 4, offset: Offset(-1, -1)),
+            BoxShadow(color: Color(0x55000000), blurRadius: 8, offset: Offset(0, 5)),
           ],
         ),
         child: IntrinsicHeight(
@@ -257,7 +266,7 @@ class LandingScreen extends StatelessWidget {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [Colors.white, Color(0xFFE6D8F6)]),
-                    boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 3))],
+                    boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 3, offset: Offset(0, 2))],
                   ),
                   child: Icon(_iconFor(title, fallbackIcon), size: 30, color: ink),
                 ),

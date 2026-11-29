@@ -56,8 +56,7 @@ class GallerySection extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
-            BoxShadow(color: _brinjal.withOpacity(0.35), blurRadius: 12, offset: const Offset(0, 6)),
-            const BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 2)),
+            BoxShadow(color: _brinjal.withOpacity(0.35), blurRadius: 6, offset: const Offset(0, 4)),
           ],
         ),
         child: ClipRRect(
@@ -69,7 +68,9 @@ class GallerySection extends StatelessWidget {
                   width: double.infinity,
                   child: photos.isEmpty
                       ? Container(color: Colors.white, child: Icon(_icons[key], color: _brinjal, size: 36))
-                      : _Slides(photos: photos, delayMs: index * 700),
+                      : (MediaQuery.of(context).size.width < 700
+                          ? networkPhoto(photos.first['url'].toString())
+                          : _Slides(photos: photos, delayMs: index * 700)),
                 ),
               ),
               Container(

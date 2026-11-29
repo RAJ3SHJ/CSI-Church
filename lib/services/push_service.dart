@@ -7,7 +7,7 @@ import 'push_stub.dart' if (dart.library.js_interop) 'push_web.dart';
 class PushService {
   /// Firebase console → Project settings → Cloud Messaging → Web Push
   /// certificates → "Key pair".
-  static const String vapidKey = 'PASTE_VAPID_KEY_HERE';
+  static const String vapidKey = 'BDopF_tLY9tGDCGaTYaPNKkxYm1_xCjzsRyqfnnrZCJju1KP48QlwTysEBX0WRYqO-6UGbZ9_Sf3wLPpJMJzJpo';
 
   static Future<void> register(String role) async {
     if (vapidKey.startsWith('PASTE')) return;

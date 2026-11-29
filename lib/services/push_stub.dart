@@ -1,2 +1,2 @@
-/// Non-web platforms: push registration is not available yet.
-Future<String?> registerPushToken(String vapidKey) async => null;
+Future<String> registerPushToken(String vapidKey) async =>
+    'ERR:Notifications are only available in the web app for now.';

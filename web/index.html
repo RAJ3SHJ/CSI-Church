@@ -46,21 +46,26 @@
   <script>
     // Asks for permission and returns this device's push token ('' if not allowed).
     window.registerPush = async function (vapidKey) {
-      if (!('Notification' in window) || !('serviceWorker' in navigator)) return '';
-      const permission = await Notification.requestPermission();
-      if (permission !== 'granted') return '';
-      const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js',
-        { scope: './firebase-cloud-messaging-push-scope' });
-      await navigator.serviceWorker.ready;
-      const cfg = {
-        apiKey: 'AIzaSyAEgxoBpw7NzjI9P2-bKF5EGi3jK05sFzM',
-        appId: '1:98695526673:web:1488049be30d4263b174b0',
-        messagingSenderId: '98695526673',
-        projectId: 'templeapp-cf43e',
-      };
-      const app = firebase.apps.find(function (a) { return a.name === 'push'; }) ||
-        firebase.initializeApp(cfg, 'push');
-      return await firebase.messaging(app).getToken({ vapidKey: vapidKey, serviceWorkerRegistration: reg });
+      try {
+        if (!('Notification' in window)) return 'ERR:This browser does not support notifications (on iPhone add the app to the Home Screen first).';
+        if (!('serviceWorker' in navigator)) return 'ERR:Service workers are not available in this browser.';
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') return 'DENIED';
+        const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js',
+          { scope: './firebase-cloud-messaging-push-scope' });
+        await navigator.serviceWorker.ready;
+        const cfg = {
+          apiKey: 'AIzaSyAEgxoBpw7NzjI9P2-bKF5EGi3jK05sFzM',
+          appId: '1:98695526673:web:1488049be30d4263b174b0',
+          messagingSenderId: '98695526673',
+          projectId: 'templeapp-cf43e',
+        };
+        const app = firebase.apps.find(function (a) { return a.name === 'push'; }) ||
+          firebase.initializeApp(cfg, 'push');
+        return await firebase.messaging(app).getToken({ vapidKey: vapidKey, serviceWorkerRegistration: reg });
+      } catch (e) {
+        return 'ERR:' + (e && e.message ? e.message : e);
+      }
     };
   </script>
   <script src="flutter_bootstrap.js" async></script>

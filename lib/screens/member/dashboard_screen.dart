@@ -131,6 +131,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
+  Widget _notifyButton() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          onPressed: () async {
+            final msg = await PushService.enable('member');
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+          },
+          icon: const Icon(Icons.notifications_active_outlined, size: 18),
+          label: const Text('Turn on notifications', style: TextStyle(fontSize: 13)),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final name = _memberData?['name'] as String? ?? 'Member';
@@ -158,6 +176,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       _buildHeader(context, name, memberId),
                       _buildDonationSummary(),
+                      _notifyButton(),
                       _buildServicesGrid(services),
                       const SizedBox(height: 20),
                     ],

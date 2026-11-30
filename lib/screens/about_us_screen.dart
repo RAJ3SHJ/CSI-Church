@@ -87,6 +87,8 @@ class AboutUsScreen extends StatelessWidget {
                   item(Icons.track_changes, 'Our Vision & Mission', () => const VisionMissionScreen()),
                   item(Icons.person_outline, 'Pastorate', () => const PastorateScreen()),
                   item(Icons.groups_outlined, 'Our Leadership', () => const ContactUsScreen(title: 'Our Leadership')),
+                  item(Icons.perm_camera_mic_outlined, 'Media Support',
+                      () => const ContactUsScreen(title: 'Media Support', group: 'media')),
                 ],
               ),
             ),

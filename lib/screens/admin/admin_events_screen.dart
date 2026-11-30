@@ -29,9 +29,9 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
   void initState() {
     super.initState();
     _tab = TabController(
-        length: 3, vsync: this, initialIndex: widget.initialTab.clamp(0, 2));
+        length: 2, vsync: this, initialIndex: (widget.initialTab - 1).clamp(0, 1));
     _tab.addListener(() {
-      if (!_tab.indexIsChanging) setState(() {});
+      if (!(_tab.index + 1)IsChanging) setState(() {});
     });
   }
 
@@ -346,18 +346,18 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
         backgroundColor: AppTheme.navy,
         foregroundColor: AppTheme.white,
         onPressed: () {
-          if (_tab.index == 0) {
+          if ((_tab.index + 1) == 0) {
             _openEventForm();
-          } else if (_tab.index == 1) {
+          } else if ((_tab.index + 1) == 1) {
             _openAnnouncementForm();
           } else {
             _openEventForm(collection: 'notices', noun: 'Announcement');
           }
         },
         icon: const Icon(Icons.add),
-        label: Text(_tab.index == 0
+        label: Text((_tab.index + 1) == 0
             ? 'Add Event'
-            : _tab.index == 1
+            : (_tab.index + 1) == 1
                 ? 'New Upcoming Event'
                 : 'Add Announcement'),
       ),
@@ -375,7 +375,6 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
               labelStyle:
                   const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               tabs: const [
-                Tab(text: 'Events'),
                 Tab(text: 'Upcoming Events'),
                 Tab(text: 'Announcements'),
               ],
@@ -385,7 +384,6 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
             child: TabBarView(
               controller: _tab,
               children: [
-                _buildEventsList(),
                 _buildAnnouncementsList(),
                 _buildEventsList(collection: 'notices', noun: 'announcement'),
               ],
@@ -414,7 +412,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
             padding: EdgeInsets.zero,
           ),
           const SizedBox(width: 8),
-          Text(_tab.index == 0 ? 'Events' : _tab.index == 1 ? 'Upcoming Events' : 'Announcements',
+          Text((_tab.index + 1) == 0 ? 'Events' : (_tab.index + 1) == 1 ? 'Upcoming Events' : 'Announcements',
               style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,

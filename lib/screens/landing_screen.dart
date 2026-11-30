@@ -111,8 +111,6 @@ class LandingScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _column('Events', 'events', Icons.event_outlined, newestFirst: false),
-                const SizedBox(height: 22),
                 _column('Upcoming Events', 'announcements', Icons.event_available_outlined, newestFirst: true),
                 const SizedBox(height: 22),
                 _column('Announcements', 'notices', Icons.campaign_outlined, newestFirst: true),

@@ -1,5 +1,5 @@
 import 'admin_pastors_screen.dart';
-import 'admin_gallery_screen.dart';
+import 'admin_front_page_screen.dart';
 import '../../services/push_service.dart';
 import 'admin_prayer_requests_screen.dart';
 import 'package:flutter/material.dart';
@@ -275,7 +275,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       {'icon': Icons.receipt_long_outlined, 'label': 'Donations'},
       {'icon': Icons.search_outlined, 'label': 'Search'},
       {'icon': Icons.tag_outlined, 'label': 'Categories'},
-      {'icon': Icons.event_outlined, 'label': 'Events'},
+      {'icon': Icons.campaign_outlined, 'label': 'Upcoming Events'},
     ];
 
     return Container(
@@ -495,12 +495,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       {'icon': Icons.add_card_outlined, 'label': 'Add Monthly Subscription'},
       {'icon': Icons.people_outline, 'label': 'View Members'},
       {'icon': Icons.search_outlined, 'label': 'Search'},
-      {'icon': Icons.event_outlined, 'label': 'Events'},
       {'icon': Icons.campaign_outlined, 'label': 'Upcoming Events'},
       {'icon': Icons.notifications_none_outlined, 'label': 'Announcements'},
       {'icon': Icons.contact_phone_outlined, 'label': 'Contact Us'},
       {'icon': Icons.volunteer_activism_outlined, 'label': 'Prayer Requests'},
-      {'icon': Icons.photo_library_outlined, 'label': 'Gallery'},
+      {'icon': Icons.photo_library_outlined, 'label': 'Front Page'},
       {'icon': Icons.person_pin_outlined, 'label': 'Pastorate'},
     ];
 
@@ -527,8 +526,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const MemberListScreen()));
             } else if (label == 'Search') {
               Navigator.push(context, MaterialPageRoute(builder: (_) => SearchFilterScreen()));
-            } else if (label == 'Events') {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminEventsScreen()));
             } else if (label == 'Upcoming Events') {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminEventsScreen(initialTab: 1)));
             } else if (label == 'Announcements') {
@@ -537,8 +534,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminContactsScreen()));
             } else if (label == 'Pastorate') {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPastorsScreen()));
-            } else if (label == 'Gallery') {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminGalleryScreen()));
+            } else if (label == 'Front Page') {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminFrontPageScreen()));
             } else if (label == 'Prayer Requests') {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPrayerRequestsScreen()));
             }

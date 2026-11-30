@@ -1,5 +1,5 @@
 import 'admin_pastors_screen.dart';
-import 'admin_gallery_screen.dart';
+import 'admin_front_page_screen.dart';
 import '../../services/push_service.dart';
 import 'admin_prayer_requests_screen.dart';
 import 'package:flutter/material.dart';
@@ -351,12 +351,11 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
       {'icon': Icons.key_outlined, 'label': 'Role Management', 'desc': 'Set permissions'},
       {'icon': Icons.bar_chart_outlined, 'label': 'Reports', 'desc': 'View & export reports'},
       {'icon': Icons.notifications_outlined, 'label': 'Send Notification', 'desc': 'Notify all members'},
-      {'icon': Icons.event_outlined, 'label': 'Events', 'desc': 'Publish for members'},
       {'icon': Icons.campaign_outlined, 'label': 'Upcoming Events', 'desc': 'Publish for members'},
       {'icon': Icons.notifications_none_outlined, 'label': 'Announcements', 'desc': 'Publish for members'},
       {'icon': Icons.contact_phone_outlined, 'label': 'Contact Us', 'desc': 'Names and phone numbers'},
       {'icon': Icons.volunteer_activism_outlined, 'label': 'Prayer Requests', 'desc': 'From members'},
-      {'icon': Icons.photo_library_outlined, 'label': 'Gallery', 'desc': 'Upload photos'},
+      {'icon': Icons.photo_library_outlined, 'label': 'Front Page', 'desc': 'Sections, details, photos'},
       {'icon': Icons.person_pin_outlined, 'label': 'Pastorate', 'desc': 'Pastors on front page'},
     ];
 
@@ -377,13 +376,12 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
             if (index == 1) Navigator.push(context, MaterialPageRoute(builder: (_) => RoleManagementScreen()));
             if (index == 2) Navigator.push(context, MaterialPageRoute(builder: (_) => ReportsScreen()));
             if (index == 3) Navigator.push(context, MaterialPageRoute(builder: (_) => SendNotificationScreen()));
-            if (index == 4) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminEventsScreen()));
-            if (index == 5) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminEventsScreen(initialTab: 1)));
-            if (index == 6) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminEventsScreen(initialTab: 2)));
-            if (index == 7) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminContactsScreen()));
-            if (index == 8) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPrayerRequestsScreen()));
-            if (index == 9) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminGalleryScreen()));
-            if (index == 10) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPastorsScreen()));
+            if (index == 4) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminEventsScreen(initialTab: 1)));
+            if (index == 5) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminEventsScreen(initialTab: 2)));
+            if (index == 6) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminContactsScreen()));
+            if (index == 7) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPrayerRequestsScreen()));
+            if (index == 8) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminFrontPageScreen()));
+            if (index == 9) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPastorsScreen()));
           },
           child: Container(
             padding: const EdgeInsets.all(14),

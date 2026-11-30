@@ -382,7 +382,7 @@ class LandingScreen extends StatelessWidget {
             children: [
               Text(p.name, style: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.w600, height: 1.3)),
               if (p.designation.isNotEmpty)
-                Text(p.designation, style: const TextStyle(fontSize: 10, color: Colors.white, height: 1.3)),
+                Text(p.designation, style: const TextStyle(fontSize: 7, color: Colors.white, height: 1.3)),
             ],
           ),
         ),

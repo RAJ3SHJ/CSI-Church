@@ -219,13 +219,13 @@ class PastorateScreen extends StatelessWidget {
                               if (p.designation.isNotEmpty) ...[
                                 const SizedBox(height: 3),
                                 Text(p.designation,
-                                    style: const TextStyle(fontSize: 13.5, color: Color(0xFF2B1B3F))),
+                                    style: const TextStyle(fontSize: 9.5, color: Color(0xFF2B1B3F))),
                               ],
                               if (p.specialization.isNotEmpty) ...[
                                 const SizedBox(height: 3),
                                 Text(p.specialization,
                                     style: const TextStyle(
-                                        fontSize: 13, fontStyle: FontStyle.italic, color: Color(0xFF6B5A80))),
+                                        fontSize: 9, fontStyle: FontStyle.italic, color: Color(0xFF6B5A80))),
                               ],
                             ],
                           ),

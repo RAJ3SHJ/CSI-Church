@@ -5,7 +5,6 @@ import 'phone_login_screen.dart';
 import 'gallery_section.dart';
 import 'history_screen.dart';
 import 'about_us_screen.dart';
-import '../services/pastor_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -323,70 +322,8 @@ class LandingScreen extends StatelessWidget {
             width: double.infinity,
             child: Image.asset('assets/images/banner.jpg', fit: BoxFit.fitWidth),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Pastors (from the Pastorate master)
-                StreamBuilder<List<Pastor>>(
-                  stream: PastorService.stream(),
-                  initialData: PastorService.defaults,
-                  builder: (context, snap) {
-                    final list = snap.data ?? PastorService.defaults;
-                    return Column(
-                      children: [
-                        for (var i = 0; i < list.length; i += 2)
-                          Padding(
-                            padding: EdgeInsets.only(bottom: i + 2 < list.length ? 10 : 0),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(child: _pastor(list[i])),
-                                const SizedBox(width: 12),
-                                Expanded(child: i + 1 < list.length ? _pastor(list[i + 1]) : const SizedBox.shrink()),
-                              ],
-                            ),
-                          ),
-                      ],
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
         ],
       ),
-    );
-  }
-
-  Widget _pastor(Pastor p) {
-    final img = p.image;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(2),
-          decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-          child: CircleAvatar(
-            radius: 26,
-            backgroundColor: const Color(0xFFF0E8F7),
-            backgroundImage: img,
-            child: img == null ? const Icon(Icons.person, color: _lavender) : null,
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(p.name, style: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.w600, height: 1.3)),
-              if (p.designation.isNotEmpty)
-                Text(p.designation, style: const TextStyle(fontSize: 7, color: Colors.white, height: 1.3)),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

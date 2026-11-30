@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../services/pastor_service.dart';
+import 'admin/admin_pastors_screen.dart';
 import 'contact_us_screen.dart';
 import 'history_screen.dart';
 import '../widgets/purple_page.dart';
@@ -124,8 +127,26 @@ class VisionMissionScreen extends StatelessWidget {
 }
 
 /// Pastorate: pastors managed by admins (name, designation, specialization, photo).
-class PastorateScreen extends StatelessWidget {
+class PastorateScreen extends StatefulWidget {
   const PastorateScreen({super.key});
+
+  @override
+  State<PastorateScreen> createState() => _PastorateScreenState();
+}
+
+class _PastorateScreenState extends State<PastorateScreen> {
+  bool _isAdmin = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final u = FirebaseAuth.instance.currentUser;
+    if (u != null) {
+      FirebaseFirestore.instance.collection('admins').doc(u.uid).get().then((d) {
+        if (mounted && d.exists) setState(() => _isAdmin = true);
+      }).catchError((_) {});
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -186,6 +207,15 @@ class PastorateScreen extends StatelessWidget {
                             ],
                           ),
                         ),
+                        if (_isAdmin && p.id.isNotEmpty)
+                          IconButton(
+                            tooltip: 'Edit',
+                            icon: const Icon(Icons.edit_outlined, color: Color(0xFFFFC107)),
+                            onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (_) => AdminPastorsScreen(editId: p.id))),
+                          ),
                       ],
                     ),
                   );

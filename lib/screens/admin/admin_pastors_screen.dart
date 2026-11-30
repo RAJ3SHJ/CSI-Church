@@ -9,13 +9,31 @@ import '../../theme/app_theme.dart';
 /// Admin / Super Admin master: pastors (name, designation, specialization, photo).
 /// Shown on the front page and on About Us -> Pastorate.
 class AdminPastorsScreen extends StatefulWidget {
-  const AdminPastorsScreen({super.key});
+  /// When set, the edit form for this pastor opens straight away (used by the
+  /// Edit button on About Us -> Pastorate); the screen closes after saving.
+  final String? editId;
+  const AdminPastorsScreen({super.key, this.editId});
 
   @override
   State<AdminPastorsScreen> createState() => _AdminPastorsScreenState();
 }
 
 class _AdminPastorsScreenState extends State<AdminPastorsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final id = widget.editId;
+    if (id != null && id.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        try {
+          final doc = await PastorService.col.doc(id).get();
+          if (doc.exists && mounted) await _openForm(doc: doc);
+        } catch (_) {}
+        if (mounted) Navigator.pop(context);
+      });
+    }
+  }
+
   void _snack(String msg, {bool error = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(

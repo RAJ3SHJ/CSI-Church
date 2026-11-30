@@ -1,3 +1,4 @@
+import 'admin_pastors_screen.dart';
 import 'admin_gallery_screen.dart';
 import '../../services/push_service.dart';
 import 'admin_prayer_requests_screen.dart';
@@ -356,6 +357,7 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
       {'icon': Icons.contact_phone_outlined, 'label': 'Contact Us', 'desc': 'Names and phone numbers'},
       {'icon': Icons.volunteer_activism_outlined, 'label': 'Prayer Requests', 'desc': 'From members'},
       {'icon': Icons.photo_library_outlined, 'label': 'Gallery', 'desc': 'Upload photos'},
+      {'icon': Icons.person_pin_outlined, 'label': 'Pastorate', 'desc': 'Pastors on front page'},
     ];
 
     return GridView.builder(
@@ -381,6 +383,7 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
             if (index == 7) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminContactsScreen()));
             if (index == 8) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPrayerRequestsScreen()));
             if (index == 9) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminGalleryScreen()));
+            if (index == 10) Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPastorsScreen()));
           },
           child: Container(
             padding: const EdgeInsets.all(14),

@@ -5,7 +5,8 @@ import '../theme/app_theme.dart';
 
 /// Public "Contact Us" page: name, designation and phone numbers managed by admins.
 class ContactUsScreen extends StatelessWidget {
-  const ContactUsScreen({super.key});
+  final String title;
+  const ContactUsScreen({super.key, this.title = 'Contact Us'});
 
   static const Color _red = Color(0xFFD32F2F);
 
@@ -18,7 +19,7 @@ class ContactUsScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: AppTheme.navy,
         foregroundColor: AppTheme.white,
-        title: const Text('Contact Us', style: TextStyle(fontSize: 18)),
+        title: Text(title, style: const TextStyle(fontSize: 18)),
         bottom: const TabBar(
           indicatorColor: Colors.white,
           labelColor: Colors.white,

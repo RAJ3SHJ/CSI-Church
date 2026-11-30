@@ -4,6 +4,8 @@ import '../services/member_session.dart';
 import 'phone_login_screen.dart';
 import 'gallery_section.dart';
 import 'history_screen.dart';
+import 'about_us_screen.dart';
+import '../services/pastor_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -31,7 +33,7 @@ class LandingScreen extends StatelessWidget {
                 _header(context),
                 const GallerySection(),
                 _twoColumns(),
-                // Bottom band: Contact Us + logins with icons
+                // Bottom band: About Us + logins with icons
                 Container(
                   width: double.infinity,
                   color: _lavender,
@@ -39,7 +41,7 @@ class LandingScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _bottomBtn(context, Icons.contact_phone_outlined, 'Contact Us', () => const ContactUsScreen()),
+                      _bottomBtn(context, Icons.info_outline, 'About Us', () => const AboutUsScreen()),
                       _bottomBtn(context, Icons.person_outline, 'Member Login',
                           () => kPhoneLoginEnabled ? const PhoneLoginScreen() : const LoginScreen()),
                       _bottomBtn(context, Icons.admin_panel_settings_outlined, 'Admin Login', () => const AdminLoginScreen()),
@@ -343,20 +345,29 @@ class LandingScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                // Pastors side by side
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: _pastor('assets/images/pastor.jpg', 'Rev. M. George Ebenezer Raju',
-                          const ['Presbyter-in-Charge & Chairman, MDCC']),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _pastor('assets/images/pastor2.jpg', 'Rev. B. Sudheer Kumar',
-                          const ['Asst. Presbyter Sangareddy']),
-                    ),
-                  ],
+                // Pastors (from the Pastorate master)
+                StreamBuilder<List<Pastor>>(
+                  stream: PastorService.stream(),
+                  initialData: PastorService.defaults,
+                  builder: (context, snap) {
+                    final list = snap.data ?? PastorService.defaults;
+                    return Column(
+                      children: [
+                        for (var i = 0; i < list.length; i += 2)
+                          Padding(
+                            padding: EdgeInsets.only(bottom: i + 2 < list.length ? 10 : 0),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: _pastor(list[i])),
+                                const SizedBox(width: 12),
+                                Expanded(child: i + 1 < list.length ? _pastor(list[i + 1]) : const SizedBox.shrink()),
+                              ],
+                            ),
+                          ),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),
@@ -366,16 +377,19 @@ class LandingScreen extends StatelessWidget {
     );
   }
 
-  Widget _pastor(String asset, String name, List<String> lines) {
+  Widget _pastor(Pastor p) {
+    final img = p.image;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
           padding: const EdgeInsets.all(2),
           decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-          child: ClipOval(
-            child: Image.asset(asset,
-                width: 52, height: 52, fit: BoxFit.cover, alignment: Alignment.topCenter),
+          child: CircleAvatar(
+            radius: 26,
+            backgroundColor: const Color(0xFFF0E8F7),
+            backgroundImage: img,
+            child: img == null ? const Icon(Icons.person, color: _lavender) : null,
           ),
         ),
         const SizedBox(width: 8),
@@ -383,9 +397,9 @@ class LandingScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(name, style: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.w600, height: 1.3)),
-              for (final l in lines)
-                Text(l, style: const TextStyle(fontSize: 10, color: Colors.white, height: 1.3)),
+              Text(p.name, style: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.w600, height: 1.3)),
+              if (p.designation.isNotEmpty)
+                Text(p.designation, style: const TextStyle(fontSize: 10, color: Colors.white, height: 1.3)),
             ],
           ),
         ),

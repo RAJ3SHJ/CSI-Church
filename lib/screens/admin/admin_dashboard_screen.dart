@@ -1,3 +1,4 @@
+import 'admin_pastors_screen.dart';
 import 'admin_gallery_screen.dart';
 import '../../services/push_service.dart';
 import 'admin_prayer_requests_screen.dart';
@@ -500,6 +501,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       {'icon': Icons.contact_phone_outlined, 'label': 'Contact Us'},
       {'icon': Icons.volunteer_activism_outlined, 'label': 'Prayer Requests'},
       {'icon': Icons.photo_library_outlined, 'label': 'Gallery'},
+      {'icon': Icons.person_pin_outlined, 'label': 'Pastorate'},
     ];
 
     return GridView.builder(
@@ -533,6 +535,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminEventsScreen(initialTab: 2)));
             } else if (label == 'Contact Us') {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminContactsScreen()));
+            } else if (label == 'Pastorate') {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPastorsScreen()));
             } else if (label == 'Gallery') {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminGalleryScreen()));
             } else if (label == 'Prayer Requests') {

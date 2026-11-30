@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -26,7 +27,7 @@ class AboutUsScreen extends StatelessWidget {
                 gradient: const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF6A1B9A), Color(0xFF4A1285), Color(0xFF3B0F6B)]),
+                    colors: AppTheme.brandGradient),
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [BoxShadow(color: _brinjal.withOpacity(0.35), blurRadius: 8, offset: const Offset(0, 4))],
               ),
@@ -174,7 +175,7 @@ class _PastorateScreenState extends State<PastorateScreen> {
                       gradient: const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Color(0xFF6A1B9A), Color(0xFF4A1285), Color(0xFF3B0F6B)]),
+                          colors: AppTheme.brandGradient),
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [BoxShadow(color: _brinjal.withOpacity(0.35), blurRadius: 8, offset: const Offset(0, 4))],
                     ),

@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 /// Shared page look (same as Our Leadership): lavender background, faded church
@@ -12,7 +13,7 @@ class PurplePage extends StatelessWidget {
       {super.key, required this.title, required this.child, this.wave = true, this.topGap = 12});
 
   static const Color bg = Color(0xFFEDE4FB);
-  static const Color purple = Color(0xFF5B1A8F);
+  static const Color purple = AppTheme.navy;
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +114,7 @@ class PurpleWavePainter extends CustomPainter {
     canvas.drawPath(
         wave(0.07),
         Paint()
-          ..shader = const LinearGradient(colors: [Color(0xFF4A1285), Color(0xFF9C4DCC), Color(0xFF4A1285)])
+          ..shader = LinearGradient(colors: [AppTheme.navy, AppTheme.brandLight, AppTheme.navy])
               .createShader(Offset.zero & s));
   }
 

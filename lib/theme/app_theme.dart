@@ -4,6 +4,10 @@ class AppTheme {
   // Core Colors
   static const Color navy = Color(0xFF5B2C83);
   static const Color navyMid = Color(0xFF7B4BA3);
+  /// One purple family for the whole app: flat uses -> navy; cards/sections -> brandGradient.
+  static const Color brandDark = Color(0xFF3F1D63);
+  static const Color brandLight = Color(0xFF7A4BA3);
+  static const List<Color> brandGradient = [brandLight, navy, brandDark];
   static const Color navyLight = Color(0xFFEDE4FB);
   static const Color gold = Color(0xFF9A7A2E);
   static const Color background = Color(0xFFEDE4FB);
@@ -29,7 +33,7 @@ class AppTheme {
       ),
       scaffoldBackgroundColor: background,
       appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFF4A1285),
+        backgroundColor: navy,
         foregroundColor: white,
         elevation: 0,
         centerTitle: false,

@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ class ContactUsScreen extends StatelessWidget {
   const ContactUsScreen({super.key, this.title = 'Contact Us', this.group = 'office'});
 
   static const Color _bg = Color(0xFFEDE4FB);
-  static const Color _purple = Color(0xFF5B1A8F);
+  static const Color _purple = AppTheme.navy;
   static const Color _gold = Color(0xFFFFC107);
 
   @override
@@ -60,7 +61,7 @@ class ContactUsScreen extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF6A1B9A), Color(0xFF4A1285), Color(0xFF3B0F6B)],
+          colors: AppTheme.brandGradient,
         ),
         boxShadow: [
           BoxShadow(color: _purple.withOpacity(0.35), blurRadius: 8, offset: const Offset(0, 4)),
@@ -71,7 +72,7 @@ class ContactUsScreen extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 32,
-              backgroundColor: const Color(0xFF9C4DCC),
+              backgroundColor: const AppTheme.brandLight,
               backgroundImage: photo.isEmpty ? null : MemoryImage(base64Decode(photo)),
               child: photo.isEmpty
                   ? const Icon(Icons.person_outline, color: Colors.white, size: 36)

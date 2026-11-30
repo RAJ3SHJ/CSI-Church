@@ -61,7 +61,7 @@ class _GallerySectionState extends State<GallerySection> {
               ? const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF7A3FA8), Color(0xFF3A1767)])
+                  colors: [AppTheme.brandLight, AppTheme.brandDark])
               : const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,

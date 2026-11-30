@@ -70,7 +70,6 @@ class LandingScreen extends StatelessWidget {
         ),
       );
 
-  static const Color _deep = Color(0xFF2A0F4D);
 
   Widget _twoColumns() {
     return Container(
@@ -79,7 +78,7 @@ class LandingScreen extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF5B2C83), Color(0xFF3A1767), _deep],
+          colors: AppTheme.brandGradient,
         ),
       ),
       child: Stack(
@@ -217,7 +216,7 @@ class LandingScreen extends StatelessWidget {
 
   Widget _card(BuildContext context, String title, String desc, String venue,
       List<Map<String, dynamic>> photos, IconData fallbackIcon) {
-    const ink = Color(0xFF4A1A7A);
+    const ink = AppTheme.navy;
     Widget line(IconData i, String text) => Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Row(

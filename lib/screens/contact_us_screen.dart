@@ -72,7 +72,7 @@ class ContactUsScreen extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 32,
-              backgroundColor: const AppTheme.brandLight,
+              backgroundColor: AppTheme.brandLight,
               backgroundImage: photo.isEmpty ? null : MemoryImage(base64Decode(photo)),
               child: photo.isEmpty
                   ? const Icon(Icons.person_outline, color: Colors.white, size: 36)

@@ -4,9 +4,9 @@ class AppTheme {
   // Core Colors
   static const Color navy = Color(0xFF5B2C83);
   static const Color navyMid = Color(0xFF7B4BA3);
-  static const Color navyLight = Color(0xFFF0E8F7);
+  static const Color navyLight = Color(0xFFEDE4FB);
   static const Color gold = Color(0xFF9A7A2E);
-  static const Color background = Color(0xFFF7F3FA);
+  static const Color background = Color(0xFFEDE4FB);
   static const Color white = Color(0xFFFFFFFF);
   static const Color textPrimary = Color(0xFF111827);
   static const Color textSecondary = Color(0xFF6B7280);
@@ -29,14 +29,14 @@ class AppTheme {
       ),
       scaffoldBackgroundColor: background,
       appBarTheme: const AppBarTheme(
-        backgroundColor: navy,
+        backgroundColor: Color(0xFF4A1285),
         foregroundColor: white,
         elevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
           color: white,
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
           letterSpacing: 0.2,
         ),
         iconTheme: IconThemeData(color: white),

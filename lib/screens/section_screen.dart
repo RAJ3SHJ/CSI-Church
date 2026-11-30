@@ -3,6 +3,7 @@ import '../services/front_page_service.dart';
 import '../services/gallery_service.dart';
 import '../theme/app_theme.dart';
 import 'event_gallery_screen.dart';
+import '../widgets/purple_page.dart';
 
 /// Public page for one front-page section: title, description, venue, photos.
 class SectionScreen extends StatelessWidget {
@@ -12,14 +13,9 @@ class SectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = FrontPageService.label(sectionKey);
-    return Scaffold(
-      backgroundColor: AppTheme.background,
-      appBar: AppBar(
-        backgroundColor: AppTheme.navy,
-        foregroundColor: AppTheme.white,
-        title: Text(name, style: const TextStyle(fontSize: 18)),
-      ),
-      body: StreamBuilder(
+    return PurplePage(
+      title: name,
+      child: StreamBuilder(
         stream: FrontPageService.col.doc(sectionKey).snapshots(),
         builder: (context, snap) {
           final d = snap.data?.data() ?? {};
@@ -33,12 +29,12 @@ class SectionScreen extends StatelessWidget {
                   ? GalleryService.inCategory(GalleryService.parse(gs.data!), sectionKey)
                   : <Map<String, dynamic>>[];
               return ListView(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 60),
                 children: [
                   Text(title.isEmpty ? FrontPageService.defaultTitle(sectionKey) : title,
-                      textAlign: TextAlign.center,
+                      textAlign: TextAlign.left,
                       style: const TextStyle(
-                          fontSize: 22, fontWeight: FontWeight.w800, color: Color(0xFF5B2C83))),
+                          fontSize: 22, fontWeight: FontWeight.w800, color: PurplePage.purple)),
                   const SizedBox(height: 14),
                   if (desc.isNotEmpty)
                     Container(

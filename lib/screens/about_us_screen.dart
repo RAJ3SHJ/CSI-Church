@@ -72,17 +72,6 @@ class AboutUsScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Container(
-                    height: 130,
-                    margin: const EdgeInsets.only(bottom: 20),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE2C98A), width: 1.5),
-                      image: const DecorationImage(
-                          image: AssetImage('assets/images/church.jpg'), fit: BoxFit.contain),
-                      color: _brinjal,
-                    ),
-                  ),
                   item(Icons.menu_book_outlined, 'Our History', () => const HistoryScreen()),
                   item(Icons.track_changes, 'Our Vision & Mission', () => const VisionMissionScreen()),
                   item(Icons.person_outline, 'Pastorate', () => const PastorateScreen()),

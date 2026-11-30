@@ -3,6 +3,7 @@ import 'event_gallery_screen.dart';
 import '../services/member_session.dart';
 import 'phone_login_screen.dart';
 import 'gallery_section.dart';
+import 'general_updates_strip.dart';
 import 'history_screen.dart';
 import 'about_us_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -31,6 +32,7 @@ class LandingScreen extends StatelessWidget {
               children: [
                 _header(context),
                 const GallerySection(),
+                const GeneralUpdatesStrip(),
                 _twoColumns(),
                 // Bottom band: About Us + logins with icons
                 Container(

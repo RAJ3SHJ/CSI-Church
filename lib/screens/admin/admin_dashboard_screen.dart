@@ -1,5 +1,6 @@
 import 'admin_pastors_screen.dart';
 import 'admin_front_page_screen.dart';
+import 'admin_general_updates_screen.dart';
 import '../../services/push_service.dart';
 import 'admin_prayer_requests_screen.dart';
 import 'package:flutter/material.dart';
@@ -501,6 +502,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       {'icon': Icons.volunteer_activism_outlined, 'label': 'Prayer Requests'},
       {'icon': Icons.photo_library_outlined, 'label': 'Front Page'},
       {'icon': Icons.person_pin_outlined, 'label': 'Pastorate'},
+      {'icon': Icons.newspaper_outlined, 'label': 'General Updates'},
     ];
 
     return GridView.builder(
@@ -534,6 +536,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminContactsScreen()));
             } else if (label == 'Pastorate') {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPastorsScreen()));
+            } else if (label == 'General Updates') {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminGeneralUpdatesScreen()));
             } else if (label == 'Front Page') {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminFrontPageScreen()));
             } else if (label == 'Prayer Requests') {

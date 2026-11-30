@@ -31,8 +31,8 @@ class LandingScreen extends StatelessWidget {
             child: Column(
               children: [
                 _header(context),
-                const GallerySection(),
                 const GeneralUpdatesStrip(),
+                const GallerySection(),
                 _twoColumns(),
                 // Bottom band: About Us + logins with icons
                 Container(

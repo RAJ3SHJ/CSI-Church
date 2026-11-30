@@ -31,7 +31,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
     _tab = TabController(
         length: 2, vsync: this, initialIndex: (widget.initialTab - 1).clamp(0, 1));
     _tab.addListener(() {
-      if (!(_tab.index + 1)IsChanging) setState(() {});
+      if (!_tab.indexIsChanging) setState(() {});
     });
   }
 

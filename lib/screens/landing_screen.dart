@@ -328,23 +328,6 @@ class LandingScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Our History link (centered, text only)
-                Align(
-                  alignment: Alignment.center,
-                  child: InkWell(
-                    onTap: () => Navigator.push(
-                        context, MaterialPageRoute(builder: (_) => const HistoryScreen())),
-                    child: const Padding(
-                      padding: EdgeInsets.only(bottom: 10),
-                      child: Text('Our History',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 12,
-                              decoration: TextDecoration.underline,
-                              decorationColor: Colors.white)),
-                    ),
-                  ),
-                ),
                 // Pastors (from the Pastorate master)
                 StreamBuilder<List<Pastor>>(
                   stream: PastorService.stream(),

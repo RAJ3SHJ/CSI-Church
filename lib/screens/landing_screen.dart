@@ -83,30 +83,6 @@ class LandingScreen extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // church picture at the top right, faded into the background (no heavy masks)
-          Positioned(
-            top: 0,
-            right: 0,
-            child: SizedBox(
-              width: 190,
-              child: Stack(
-                children: [
-                  Image.asset('assets/images/church.jpg', width: 190, fit: BoxFit.fitWidth),
-                  Positioned.fill(
-                    child: DecoratedBox(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [Color(0xFF5B2C83), Color(0x005B2C83)],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
             child: Column(

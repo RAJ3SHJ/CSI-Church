@@ -1,4 +1,4 @@
-import 'package:url_launcher/url_launcher.dart';
+import 'pdf_viewer_screen.dart';
 import '../services/event_doc_service.dart';
 import '../services/event_photo_service.dart';
 import 'event_gallery_screen.dart';
@@ -228,9 +228,9 @@ class LandingScreen extends StatelessWidget {
     );
   }
 
-  Widget _docTile(String url, String title) {
+  Widget _docTile(BuildContext context, String url, String title) {
     return _tileShell(
-      onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PdfViewerScreen(url: url, title: title))),
       child: Row(children: [
         const Icon(Icons.picture_as_pdf_outlined, size: 30, color: AppTheme.navy),
         const SizedBox(width: 8),
@@ -347,7 +347,7 @@ class LandingScreen extends StatelessWidget {
                     Expanded(child: _photoTile(context, title, photos)),
                     const SizedBox(width: 10),
                   ],
-                  Expanded(child: _docTile(docUrl, docTitle)),
+                  Expanded(child: _docTile(context, docUrl, docTitle)),
                 ],
               ),
             ],

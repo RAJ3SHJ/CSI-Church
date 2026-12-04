@@ -1,3 +1,5 @@
+import 'package:url_launcher/url_launcher.dart';
+import '../services/event_doc_service.dart';
 import '../services/event_photo_service.dart';
 import 'event_gallery_screen.dart';
 import '../services/member_session.dart';
@@ -167,7 +169,8 @@ class LandingScreen extends StatelessWidget {
                 final desc = (m['description'] ?? '').toString().trim();
                 final venue = (m['location'] ?? '').toString().trim();
                 if (title.isEmpty && desc.isEmpty && venue.isEmpty) return const SizedBox.shrink();
-                return _card(context, title, desc, venue, EventPhotoService.photosOf(m), defaultIcon);
+                return _card(context, title, desc, venue, EventPhotoService.photosOf(m), defaultIcon,
+                    docUrl: EventDocService.urlOf(m), docTitle: EventDocService.titleOf(m));
               }).toList();
             if (cards.isEmpty) return const SizedBox.shrink();
             return Column(children: cards);
@@ -190,8 +193,60 @@ class LandingScreen extends StatelessWidget {
     return fallback;
   }
 
+  Widget _tileShell({required VoidCallback onTap, required Widget child}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 58,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.75),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppTheme.navy.withOpacity(0.15)),
+        ),
+        child: child,
+      ),
+    );
+  }
+
+  Widget _photoTile(BuildContext context, String title, List<Map<String, dynamic>> photos) {
+    return _tileShell(
+      onTap: () => openPhotoViewer(context, title, photos),
+      child: Row(children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: SizedBox(width: 42, height: 42, child: networkPhoto(photos.first['url'].toString())),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text('${photos.length} photo${photos.length == 1 ? '' : 's'} ›',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppTheme.navy)),
+        ),
+      ]),
+    );
+  }
+
+  Widget _docTile(String url, String title) {
+    return _tileShell(
+      onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+      child: Row(children: [
+        const Icon(Icons.picture_as_pdf_outlined, size: 30, color: AppTheme.navy),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppTheme.navy)),
+        ),
+      ]),
+    );
+  }
+
   Widget _card(BuildContext context, String title, String desc, String venue,
-      List<Map<String, dynamic>> photos, IconData fallbackIcon) {
+      List<Map<String, dynamic>> photos, IconData fallbackIcon,
+      {String docUrl = '', String docTitle = ''}) {
     const ink = AppTheme.navy;
     Widget line(IconData i, String text) => Padding(
           padding: const EdgeInsets.only(top: 4),
@@ -228,7 +283,10 @@ class LandingScreen extends StatelessWidget {
             BoxShadow(color: Color(0x55000000), blurRadius: 8, offset: Offset(0, 5)),
           ],
         ),
-        child: IntrinsicHeight(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -261,7 +319,7 @@ class LandingScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              if (photos.isNotEmpty) ...[
+              if (photos.isNotEmpty && docUrl.isEmpty) ...[
                 divider,
                 Center(
                   child: Row(
@@ -280,6 +338,20 @@ class LandingScreen extends StatelessWidget {
               ],
             ],
           ),
+        ),
+            if (docUrl.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  if (photos.isNotEmpty) ...[
+                    Expanded(child: _photoTile(context, title, photos)),
+                    const SizedBox(width: 10),
+                  ],
+                  Expanded(child: _docTile(docUrl, docTitle)),
+                ],
+              ),
+            ],
+          ],
         ),
       ),
     );

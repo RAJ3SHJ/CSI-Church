@@ -1,5 +1,8 @@
 import '../../services/event_photo_service.dart';
 import 'admin_event_photos_screen.dart';
+import 'package:file_picker/file_picker.dart';
+import 'dart:typed_data';
+import '../../services/event_doc_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
@@ -63,6 +66,11 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
     final loc = TextEditingController(text: data['location'] as String? ?? '');
     final formKey = GlobalKey<FormState>();
     final photos = EventPhotosController();
+    final docTitle = TextEditingController(text: data['docTitle'] as String? ?? '');
+    Uint8List? pendingPdf;
+    String pendingName = '';
+    bool removeDoc = false;
+    final hadDoc = EventDocService.urlOf(data).isNotEmpty;
     bool saving = false;
 
     await showDialog(
@@ -70,6 +78,25 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
       barrierDismissible: false,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setLocal) {
+          Future<void> pickPdf() async {
+            final r = await FilePicker.platform
+                .pickFiles(type: FileType.custom, allowedExtensions: ['pdf'], withData: true);
+            final f = r?.files.single;
+            if (f == null || f.bytes == null) return;
+            if (f.bytes!.length > 15 * 1024 * 1024) {
+              _snack('PDF is larger than 15 MB', error: true);
+              return;
+            }
+            setLocal(() {
+              pendingPdf = f.bytes;
+              pendingName = f.name;
+              removeDoc = false;
+              if (docTitle.text.trim().isEmpty) {
+                docTitle.text = f.name.replaceAll(RegExp(r'\.pdf$', caseSensitive: false), '');
+              }
+            });
+          }
+
           Future<void> save() async {
             if (!formKey.currentState!.validate()) return;
             setLocal(() => saving = true);
@@ -93,6 +120,14 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                 });
               }
               if (photos.hasChanges) await photos.applyTo(ref);
+              final dt = docTitle.text.trim().isEmpty ? 'Document' : docTitle.text.trim();
+              if (pendingPdf != null) {
+                await EventDocService.upload(ref, pendingPdf!, dt);
+              } else if (removeDoc && hadDoc) {
+                await EventDocService.remove(ref);
+              } else if (hadDoc && !removeDoc) {
+                await EventDocService.setTitle(ref, dt);
+              }
               if (dialogContext.mounted) Navigator.pop(dialogContext);
               _snack(doc == null ? '$noun added' : '$noun updated');
             } catch (e) {
@@ -140,6 +175,40 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                       const SizedBox(height: 16),
                       EventPhotosField(
                           controller: photos, existing: EventPhotoService.photosOf(data)),
+                      const SizedBox(height: 16),
+                      const Text('Document (PDF)',
+                          style: TextStyle(fontWeight: FontWeight.w600, color: AppTheme.navy)),
+                      const SizedBox(height: 8),
+                      if ((hadDoc && !removeDoc) || pendingPdf != null) ...[
+                        TextFormField(
+                          controller: docTitle,
+                          decoration: const InputDecoration(labelText: 'Document title'),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(pendingPdf != null ? 'New file: $pendingName' : 'A document is attached',
+                            style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                      ],
+                      Wrap(spacing: 8, children: [
+                        OutlinedButton.icon(
+                          onPressed: saving ? null : pickPdf,
+                          icon: const Icon(Icons.picture_as_pdf_outlined),
+                          label: Text((hadDoc && !removeDoc) || pendingPdf != null
+                              ? 'Replace PDF'
+                              : 'Add PDF'),
+                        ),
+                        if ((hadDoc && !removeDoc) || pendingPdf != null)
+                          TextButton.icon(
+                            onPressed: saving
+                                ? null
+                                : () => setLocal(() {
+                                      pendingPdf = null;
+                                      pendingName = '';
+                                      removeDoc = true;
+                                    }),
+                            icon: const Icon(Icons.delete_outline),
+                            label: const Text('Remove'),
+                          ),
+                      ]),
                     ],
                   ),
                 ),
@@ -172,6 +241,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
     title.dispose();
     desc.dispose();
     loc.dispose();
+    docTitle.dispose();
   }
 
   // ───────────────────────── ANNOUNCEMENT FORM ─────────────────────────

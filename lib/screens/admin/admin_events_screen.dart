@@ -1,6 +1,6 @@
 import '../../services/event_photo_service.dart';
 import 'admin_event_photos_screen.dart';
-import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'dart:typed_data';
 import '../../services/event_doc_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -79,16 +79,17 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setLocal) {
           Future<void> pickPdf() async {
-            final r = await FilePicker.platform
-                .pickFiles(type: FileType.custom, allowedExtensions: ['pdf'], withData: true);
-            final f = r?.files.single;
-            if (f == null || f.bytes == null) return;
-            if (f.bytes!.length > 15 * 1024 * 1024) {
+            final f = await openFile(acceptedTypeGroups: [
+              const XTypeGroup(label: 'PDF', extensions: ['pdf'], mimeTypes: ['application/pdf'])
+            ]);
+            if (f == null) return;
+            final bytes = await f.readAsBytes();
+            if (bytes.length > 15 * 1024 * 1024) {
               _snack('PDF is larger than 15 MB', error: true);
               return;
             }
             setLocal(() {
-              pendingPdf = f.bytes;
+              pendingPdf = bytes;
               pendingName = f.name;
               removeDoc = false;
               if (docTitle.text.trim().isEmpty) {

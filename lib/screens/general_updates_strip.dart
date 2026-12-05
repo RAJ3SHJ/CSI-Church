@@ -59,7 +59,37 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
                         duration: const Duration(milliseconds: 700),
                         child: SizedBox.expand(
                           key: ValueKey(photos[idx]['id']),
-                          child: networkPhoto(photos[idx]['url'].toString()),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              networkPhoto(photos[idx]['url'].toString()),
+                              if ((photos[idx]['title'] ?? '').toString().trim().isNotEmpty)
+                                Positioned(
+                                  left: 10,
+                                  bottom: 10,
+                                  right: 10,
+                                  child: Align(
+                                    alignment: Alignment.bottomLeft,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withOpacity(0.72),
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                      child: Text(
+                                        photos[idx]['title'].toString().trim(),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
+                                            color: Color(0xFF2A0F4D)),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

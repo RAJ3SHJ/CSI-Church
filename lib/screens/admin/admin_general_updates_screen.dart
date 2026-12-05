@@ -21,10 +21,45 @@ class _AdminGeneralUpdatesScreenState extends State<AdminGeneralUpdatesScreen> {
         SnackBar(content: Text(m), backgroundColor: error ? AppTheme.error : AppTheme.success));
   }
 
+  Future<String?> _askTitle({String initial = '', bool forNew = true}) {
+    final c = TextEditingController(text: initial);
+    return showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(forNew ? 'Photo title (optional)' : 'Edit title'),
+        content: TextField(
+          controller: c,
+          autofocus: true,
+          maxLength: 80,
+          decoration: InputDecoration(
+              hintText: 'Shown on the photo',
+              helperText: forNew ? 'Applies to all photos you pick next. Leave empty for none.' : 'Leave empty to remove the title.'),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, c.text),
+              style: FilledButton.styleFrom(backgroundColor: AppTheme.navy),
+              child: Text(forNew ? 'Choose photos' : 'Save')),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _editTitle(Map<String, dynamic> p) async {
+    final t = await _askTitle(initial: (p['title'] ?? '').toString(), forNew: false);
+    if (t == null) return;
+    try { await GeneralUpdatesService.setTitle(p['id'].toString(), t); }
+    catch (e) { _snack('Could not save: $e', error: true); }
+  }
+
   Future<void> _upload() async {
+    final title = await _askTitle();
+    if (title == null) return;
     setState(() { _busy = true; _progress = ''; });
     try {
       final n = await GeneralUpdatesService.pickAndUpload(
+          title: title,
           onProgress: (d, t) { if (mounted) setState(() => _progress = 'Uploading $d of $t...'); });
       if (n > 0) _snack('$n photo(s) added');
     } catch (e) {
@@ -106,6 +141,26 @@ class _AdminGeneralUpdatesScreenState extends State<AdminGeneralUpdatesScreen> {
                         child: ClipRRect(
                             borderRadius: BorderRadius.circular(10),
                             child: networkPhoto(photos[i]['url'].toString())),
+                      ),
+                      if ((photos[i]['title'] ?? '').toString().isNotEmpty)
+                        Positioned(
+                          left: 4, right: 4, bottom: 4,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                            color: Colors.white70,
+                            child: Text(photos[i]['title'].toString(),
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 10, color: Color(0xFF2A0F4D))),
+                          ),
+                        ),
+                      Positioned(
+                        top: 4, left: 4,
+                        child: InkWell(
+                          onTap: () => _editTitle(photos[i]),
+                          child: const CircleAvatar(
+                              radius: 13, backgroundColor: Colors.black54,
+                              child: Icon(Icons.edit_outlined, size: 15, color: Colors.white)),
+                        ),
                       ),
                       Positioned(
                         top: 4, right: 4,

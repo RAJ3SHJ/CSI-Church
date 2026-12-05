@@ -35,8 +35,8 @@ class _GallerySectionState extends State<GallerySection> {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppTheme.navyLight,
-      padding: const EdgeInsets.fromLTRB(10, 16, 10, 10),
+      color: AppTheme.sectionPurple,
+      padding: const EdgeInsets.fromLTRB(10, 16, 10, 16),
       child: Row(
         children: [
           for (final k in FrontPageService.keys) Expanded(child: _tile(k)),

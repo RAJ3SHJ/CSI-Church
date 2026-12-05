@@ -8,6 +8,7 @@ class AppTheme {
   static const Color brandDark = Color(0xFF3F1D63);
   static const Color brandLight = Color(0xFF7A4BA3);
   static const List<Color> brandGradient = [brandLight, navy, brandDark];
+  static const Color sectionPurple = Color(0xFF4A2373);
   static const Color navyLight = Color(0xFFEDE4FB);
   static const Color gold = Color(0xFF9A7A2E);
   static const Color background = Color(0xFFEDE4FB);

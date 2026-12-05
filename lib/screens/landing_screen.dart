@@ -76,13 +76,7 @@ class LandingScreen extends StatelessWidget {
   Widget _twoColumns() {
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: AppTheme.brandGradient,
-        ),
-      ),
+      color: AppTheme.sectionPurple,
       child: Stack(
         children: [
           Padding(

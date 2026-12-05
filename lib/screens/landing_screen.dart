@@ -358,6 +358,14 @@ class LandingScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 10, 16, 10),
+            child: Text(
+              'They devoted themselves to the apostles’ teaching and to fellowship, to the breaking of bread and to prayer. - Acts 2:42',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white, fontSize: 12.5, fontStyle: FontStyle.italic, height: 1.3),
+            ),
+          ),
           // Header banner: full width, whole picture visible (no crop)
           SizedBox(
             width: double.infinity,

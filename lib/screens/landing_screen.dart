@@ -358,9 +358,17 @@ class LandingScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 10, 16, 10),
-            child: Text(
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+            // colours sampled from the top edge of the banner so the two blend
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(colors: [
+                Color(0xFF4A0288), Color(0xFF430373), Color(0xFF410672),
+                Color(0xFF400674), Color(0xFF3B076C),
+              ]),
+            ),
+            child: const Text(
               'They devoted themselves to the apostles’ teaching and to fellowship, to the breaking of bread and to prayer. - Acts 2:42',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white, fontSize: 12.5, fontStyle: FontStyle.italic, height: 1.3),

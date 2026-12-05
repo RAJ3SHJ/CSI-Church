@@ -351,6 +351,14 @@ class LandingScreen extends StatelessWidget {
     );
   }
 
+  Widget _logo(String asset) => Container(
+        width: 34,
+        height: 34,
+        padding: const EdgeInsets.all(2),
+        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+        child: ClipOval(child: Image.asset(asset, fit: BoxFit.contain)),
+      );
+
   Widget _header(BuildContext context) {
     return Container(
       width: double.infinity,
@@ -368,10 +376,20 @@ class LandingScreen extends StatelessWidget {
                 Color(0xFF400674), Color(0xFF3B076C),
               ]),
             ),
-            child: const Text(
-              'They devoted themselves to the apostles’ teaching and to fellowship, to the breaking of bread and to prayer. - Acts 2:42',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white, fontSize: 12.5, fontStyle: FontStyle.italic, height: 1.3),
+            child: Row(
+              children: [
+                _logo('assets/images/csi_logo.png'),
+                const SizedBox(width: 8),
+                const Expanded(
+                  child: Text(
+                    'They devoted themselves to the apostles’ teaching and to fellowship, to the breaking of bread and to prayer. - Acts 2:42',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white, fontSize: 12.5, fontStyle: FontStyle.italic, height: 1.3),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                _logo('assets/images/medak_logo.png'),
+              ],
             ),
           ),
           // Header banner: full width, whole picture visible (no crop)

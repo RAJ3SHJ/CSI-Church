@@ -76,6 +76,8 @@ flutter:
     - assets/images/pastor2.jpg
     - assets/images/church.jpg
     - assets/images/history.jpg
+    - assets/images/csi_logo.png
+    - assets/images/medak_logo.png
   # assets:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg

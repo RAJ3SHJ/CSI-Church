@@ -21,41 +21,7 @@ class PurplePage extends StatelessWidget {
       backgroundColor: bg,
       body: Stack(
         children: [
-          Positioned(
-            top: 0,
-            right: 0,
-            child: SizedBox(
-              width: 230,
-              height: 150,
-              child: Stack(children: [
-                Opacity(
-                  opacity: 0.55,
-                  child: Image.asset('assets/images/church.jpg',
-                      width: 230, height: 150, fit: BoxFit.cover, alignment: Alignment.topCenter),
-                ),
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [bg, bg.withOpacity(0)]),
-                    ),
-                  ),
-                ),
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [bg.withOpacity(0), bg]),
-                    ),
-                  ),
-                ),
-              ]),
-            ),
-          ),
+          const Positioned.fill(child: PurpleBackdrop()),
           SafeArea(
             child: Center(
               child: ConstrainedBox(
@@ -89,6 +55,59 @@ class PurplePage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Soft glowing lavender backdrop with a faint cross, top right (About Us look).
+class PurpleBackdrop extends StatelessWidget {
+  const PurpleBackdrop({super.key});
+  @override
+  Widget build(BuildContext context) => const SizedBox.expand(child: CustomPaint(painter: _BackdropPainter()));
+}
+
+class _BackdropPainter extends CustomPainter {
+  const _BackdropPainter();
+  @override
+  void paint(Canvas canvas, Size s) {
+    final r = Offset.zero & s;
+    canvas.drawRect(
+        r,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFD9BEF5), Color(0xFFEFE4FB), Color(0xFFE3D0F7)],
+          ).createShader(r));
+    // glow behind the cross
+    final c = Offset(s.width * 0.86, s.height * 0.07);
+    canvas.drawRect(
+        r,
+        Paint()
+          ..shader = RadialGradient(
+            colors: const [Color(0xFFFFFFFF), Color(0x66FFFFFF), Color(0x00FFFFFF)],
+            stops: const [0.0, 0.3, 1.0],
+          ).createShader(Rect.fromCircle(center: c, radius: s.width * 0.75)));
+    // faint cross
+    final cp = Paint()..color = const Color(0xFFC9A3EE).withOpacity(0.55);
+    final w = s.width * 0.05;
+    final h = s.width * 0.22;
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: c, width: w, height: h), const Radius.circular(3)), cp);
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromCenter(center: c.translate(0, -h * 0.12), width: h * 0.62, height: w), const Radius.circular(3)),
+        cp);
+    // soft swirl
+    final sw = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 18
+      ..color = Colors.white.withOpacity(0.35);
+    final path = Path()
+      ..moveTo(0, s.height * 0.12)
+      ..quadraticBezierTo(s.width * 0.3, s.height * 0.02, s.width * 0.55, 0);
+    canvas.drawPath(path, sw);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
 }
 
 /// Purple wave with a gold edge along the bottom of the page.

@@ -43,7 +43,6 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
         final idx = _i % photos.length;
         return Container(
           width: double.infinity,
-          color: AppTheme.navyLight,
           padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
           child: Column(
             children: [

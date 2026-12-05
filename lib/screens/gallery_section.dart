@@ -35,7 +35,6 @@ class _GallerySectionState extends State<GallerySection> {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppTheme.sectionPurple,
       padding: const EdgeInsets.fromLTRB(10, 16, 10, 16),
       child: Row(
         children: [
@@ -61,12 +60,12 @@ class _GallerySectionState extends State<GallerySection> {
               ? const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [AppTheme.brandLight, AppTheme.brandDark])
+                  colors: [Color(0xFFA066D0), AppTheme.brandLight])
               : const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.white, Color(0xFFEDE4F7)]),
-          border: Border.all(color: sel ? _gold : Colors.white, width: sel ? 2 : 1),
+                  colors: [AppTheme.brandLight, AppTheme.navy, AppTheme.brandDark]),
+          border: Border.all(color: sel ? _gold : Colors.white.withOpacity(0.18), width: sel ? 2 : 1),
           boxShadow: [
             BoxShadow(
                 color: _brinjal.withOpacity(sel ? 0.45 : 0.2),
@@ -77,13 +76,13 @@ class _GallerySectionState extends State<GallerySection> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(_icons[key], size: 36, color: sel ? _gold : _brinjal),
+            Icon(_icons[key], size: 36, color: sel ? Colors.white : const Color(0xFFFFC107)),
             const SizedBox(height: 8),
             Text(label,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 style: TextStyle(
-                    color: sel ? Colors.white : _brinjal,
+                    color: Colors.white,
                     fontSize: 11,
                     height: 1.15,
                     fontWeight: FontWeight.w800)),

@@ -11,6 +11,7 @@ import 'about_us_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../widgets/purple_page.dart';
 import 'login_screen.dart';
 import 'contact_us_screen.dart';
 import 'admin/admin_login_screen.dart';
@@ -26,7 +27,9 @@ class LandingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.background,
-      body: Center(
+      body: Stack(children: [
+        const Positioned.fill(child: PurpleBackdrop()),
+        Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 900),
           child: SingleChildScrollView(
@@ -36,6 +39,7 @@ class LandingScreen extends StatelessWidget {
                 const GeneralUpdatesStrip(),
                 const GallerySection(),
                 _twoColumns(),
+                const PurpleWave(),
                 // Bottom band: About Us + logins with icons
                 Container(
                   width: double.infinity,
@@ -56,6 +60,7 @@ class LandingScreen extends StatelessWidget {
           ),
         ),
       ),
+      ]),
     );
   }
 
@@ -76,7 +81,6 @@ class LandingScreen extends StatelessWidget {
   Widget _twoColumns() {
     return Container(
       width: double.infinity,
-      color: AppTheme.sectionPurple,
       child: Stack(
         children: [
           Padding(
@@ -106,15 +110,15 @@ class LandingScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white, width: 1.6),
+                  border: Border.all(color: AppTheme.navy, width: 1.6),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(icon, color: Colors.white, size: 22),
+                child: Icon(icon, color: AppTheme.navy, size: 22),
               ),
               const SizedBox(width: 12),
               Text(heading,
                   style: const TextStyle(
-                      fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: 0.5)),
+                      fontSize: 24, fontWeight: FontWeight.w800, color: AppTheme.navy, letterSpacing: 0.3)),
             ],
           ),
           const SizedBox(height: 6),
@@ -123,7 +127,7 @@ class LandingScreen extends StatelessWidget {
             height: 3,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(2),
-              gradient: const LinearGradient(colors: [Color(0xFFB98CE8), Color(0x00B98CE8)]),
+              gradient: const LinearGradient(colors: [Color(0xFFD9A93B), Color(0x00D9A93B)]),
             ),
           ),
         ],
@@ -141,12 +145,12 @@ class LandingScreen extends StatelessWidget {
           builder: (context, snap) {
             if (snap.hasError) {
               return const Text('Could not load right now.',
-                  style: TextStyle(fontSize: 11, color: Colors.white70));
+                  style: TextStyle(fontSize: 11, color: AppTheme.navy));
             }
             if (!snap.hasData) {
               return const Padding(
                 padding: EdgeInsets.all(12),
-                child: Center(child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))),
+                child: Center(child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.navy))),
               );
             }
             final docs = [...snap.data!.docs]..sort((a, b) {
@@ -194,9 +198,9 @@ class LandingScreen extends StatelessWidget {
         height: 58,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.75),
+          color: Colors.white.withOpacity(0.14),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppTheme.navy.withOpacity(0.15)),
+          border: Border.all(color: Colors.white.withOpacity(0.25)),
         ),
         child: child,
       ),
@@ -216,7 +220,7 @@ class LandingScreen extends StatelessWidget {
           child: Text('${photos.length} photo${photos.length == 1 ? '' : 's'} ›',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppTheme.navy)),
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white)),
         ),
       ]),
     );
@@ -226,13 +230,13 @@ class LandingScreen extends StatelessWidget {
     return _tileShell(
       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PdfViewerScreen(url: url, title: title))),
       child: Row(children: [
-        const Icon(Icons.picture_as_pdf_outlined, size: 30, color: AppTheme.navy),
+        const Icon(Icons.picture_as_pdf_outlined, size: 30, color: Color(0xFFFFC107)),
         const SizedBox(width: 8),
         Expanded(
           child: Text(title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppTheme.navy)),
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white)),
         ),
       ]),
     );
@@ -241,22 +245,23 @@ class LandingScreen extends StatelessWidget {
   Widget _card(BuildContext context, String title, String desc, String venue,
       List<Map<String, dynamic>> photos, IconData fallbackIcon,
       {String docUrl = '', String docTitle = ''}) {
-    const ink = AppTheme.navy;
+    const ink = Colors.white;
+    const gold = Color(0xFFFFC107);
     Widget line(IconData i, String text) => Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(i, size: 15, color: ink),
+              Icon(i, size: 15, color: gold),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(text,
-                    style: const TextStyle(fontSize: 13, color: Color(0xFF2B1B3F), height: 1.25)),
+                    style: const TextStyle(fontSize: 13, color: Color(0xFFE6D8F6), height: 1.25)),
               ),
             ],
           ),
         );
-    final divider = Container(width: 1, margin: const EdgeInsets.symmetric(horizontal: 12), color: ink.withOpacity(0.25));
+    final divider = Container(width: 1, margin: const EdgeInsets.symmetric(horizontal: 12), color: Colors.white24);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: photos.isEmpty ? null : () => openPhotoViewer(context, title, photos),
@@ -269,12 +274,12 @@ class LandingScreen extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFF7F1FD), Color(0xFFDCCBF2)],
+            colors: [AppTheme.brandLight, AppTheme.navy, AppTheme.brandDark],
           ),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white.withOpacity(0.8), width: 1),
+          border: Border.all(color: Colors.white.withOpacity(0.18), width: 1),
           boxShadow: const [
-            BoxShadow(color: Color(0x55000000), blurRadius: 8, offset: Offset(0, 5)),
+            BoxShadow(color: Color(0x44000000), blurRadius: 8, offset: Offset(0, 5)),
           ],
         ),
         child: Column(
@@ -293,10 +298,10 @@ class LandingScreen extends StatelessWidget {
                     gradient: const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [Colors.white, Color(0xFFE6D8F6)]),
+                        colors: [Color(0x33FFFFFF), Color(0x14FFFFFF)]),
                     boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 3, offset: Offset(0, 2))],
                   ),
-                  child: Icon(_iconFor(title, fallbackIcon), size: 30, color: ink),
+                  child: Icon(_iconFor(title, fallbackIcon), size: 30, color: gold),
                 ),
               ),
               divider,

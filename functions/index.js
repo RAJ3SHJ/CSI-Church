@@ -1,5 +1,6 @@
 // Sends phone notifications when the church adds something new.
 const { onDocumentCreated } = require('firebase-functions/v2/firestore');
+const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const admin = require('firebase-admin');
 
 admin.initializeApp();
@@ -65,3 +66,28 @@ exports.onPrayerRequest = onDocumentCreated(
     await send(await allTokens('admin'), 'New prayer request', `${who} sent a prayer request.`);
   }
 );
+
+
+// ---- Login lookups (so the members and admins lists no longer need to be public) ----
+
+// Phone login: is this number registered with the church, and active?
+// Returns only yes/no flags, never any member details.
+exports.checkPhone = onCall({ region: REGION }, async (req) => {
+  const phone = String((req.data && req.data.phone) || '').trim();
+  if (!/^\+\d{8,15}$/.test(phone)) throw new HttpsError('invalid-argument', 'Invalid phone number.');
+  const snap = await db.collection('members').where('phoneE164', '==', phone).get();
+  const usable = snap.docs.some((d) => {
+    const m = d.data();
+    return m.phoneVerified === true && (m.isActive === undefined || m.isActive === true);
+  });
+  return { registered: !snap.empty, usable };
+});
+
+// Admin login: find the sign-in email for a username. Returns the email only.
+exports.adminEmail = onCall({ region: REGION }, async (req) => {
+  const username = String((req.data && req.data.username) || '').trim().toLowerCase();
+  if (!username || username.length > 60) throw new HttpsError('invalid-argument', 'Invalid username.');
+  const snap = await db.collection('admins').where('username', '==', username).limit(1).get();
+  if (snap.empty) return { found: false };
+  return { found: true, email: String(snap.docs[0].data().email || '') };
+});

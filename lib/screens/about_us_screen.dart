@@ -7,6 +7,7 @@ import 'admin/admin_pastors_screen.dart';
 import 'contact_us_screen.dart';
 import 'history_screen.dart';
 import '../widgets/purple_page.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 const _brinjal = Color(0xFF5B2C83);
 
@@ -57,6 +58,7 @@ class AboutUsScreen extends StatelessWidget {
           item(Icons.groups_outlined, 'Our Leadership', () => const ContactUsScreen(title: 'Our Leadership')),
           item(Icons.perm_camera_mic_outlined, 'Media Support',
               () => const ContactUsScreen(title: 'Media Support', group: 'media')),
+          item(Icons.privacy_tip_outlined, 'Privacy Policy', () => const PrivacyPolicyScreen()),
         ],
       ),
     );
@@ -225,6 +227,44 @@ class _PastorateScreenState extends State<PastorateScreen> {
             },
           ),
         ),
+      ),
+    );
+  }
+}
+
+
+/// Short privacy note with a link to the full policy page.
+class PrivacyPolicyScreen extends StatelessWidget {
+  const PrivacyPolicyScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const style = TextStyle(fontSize: 15, height: 1.5, color: Color(0xFF2A0F4D));
+    return PurplePage(
+      title: 'Privacy Policy',
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 60),
+        children: [
+          const Text(
+              'We collect only what the church needs to run its membership: your name, phone number, '
+              'email, address and family details, your subscription and giving records, and prayer '
+              'requests you submit. Member records are not public: only authorised church administrators '
+              'and you can see them. We do not sell your information or show advertising.',
+              style: style),
+          const SizedBox(height: 14),
+          const Text(
+              'To ask for your information to be corrected or deleted, email the address in the full policy.',
+              style: style),
+          const SizedBox(height: 22),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+                backgroundColor: AppTheme.navy, padding: const EdgeInsets.symmetric(vertical: 14)),
+            onPressed: () => launchUrl(Uri.parse('https://raj3shj.github.io/CSI-Church/privacy.html'),
+                mode: LaunchMode.externalApplication),
+            icon: const Icon(Icons.open_in_new),
+            label: const Text('Read the full privacy policy'),
+          ),
+        ],
       ),
     );
   }

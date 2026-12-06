@@ -26,5 +26,5 @@ jobs:
           echo "$SA_KEY" > "$RUNNER_TEMP/sa.json"
           node -e "try{const j=JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP+'/sa.json','utf8'));console.log('key ok:',j.type,j.project_id,j.client_email)}catch(e){console.log('KEY IS NOT VALID JSON:',e.message.slice(0,80));process.exit(1)}"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          firebase deploy --only functions --project templeapp-cf43e --non-interactive
+          firebase deploy --only functions --project templeapp-cf43e --non-interactive --force
           rm -f "$RUNNER_TEMP/sa.json"

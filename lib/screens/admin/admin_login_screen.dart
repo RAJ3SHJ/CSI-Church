@@ -122,7 +122,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
     } catch (e) {
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Something went wrong. Please try again.';
+        _errorMessage = 'Something went wrong. Please try again. (${e.toString().split('\n').first})';
       });
     }
   }

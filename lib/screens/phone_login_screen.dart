@@ -79,10 +79,10 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
                 ? 'That phone number is not valid.'
                 : 'Could not send the OTP (${e.code}). Please try again.';
       });
-    } catch (_) {
+    } catch (e) {
       setState(() {
         _busy = false;
-        _error = 'Something went wrong. Please try again.';
+        _error = 'Something went wrong. Please try again. (${e.toString().split('\n').first})';
       });
     }
   }
@@ -139,10 +139,10 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
                 ? 'The OTP has expired. Please go back and request a new one.'
                 : 'Could not verify the OTP (${e.code}).';
       });
-    } catch (_) {
+    } catch (e) {
       setState(() {
         _busy = false;
-        _error = 'Something went wrong. Please try again.';
+        _error = 'Something went wrong. Please try again. (${e.toString().split('\n').first})';
       });
     }
   }

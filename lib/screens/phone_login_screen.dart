@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import '../services/member_session.dart';
 import '../theme/app_theme.dart';
 import 'member/dashboard_screen.dart';
@@ -43,11 +43,11 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
     });
     try {
       // Check with the church records first, so no SMS is wasted.
-      final snap = await FirebaseFirestore.instance
-          .collection('members')
-          .where('phoneE164', isEqualTo: e164)
-          .get();
-      if (snap.docs.isEmpty) {
+      final res = await FirebaseFunctions.instanceFor(region: 'asia-south1')
+          .httpsCallable('checkPhone')
+          .call({'phone': e164});
+      final data = res.data as Map;
+      if (data['registered'] != true) {
         setState(() {
           _busy = false;
           _error = 'This is a different phone number from the one registered '
@@ -55,8 +55,7 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
         });
         return;
       }
-      final ok = await MemberSession.membersForPhone(e164);
-      if (ok.isEmpty) {
+      if (data['usable'] != true) {
         setState(() {
           _busy = false;
           _error = 'Your phone number has not been verified yet, or your '

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import '../../theme/app_theme.dart';
 import 'admin_dashboard_screen.dart';
 import 'super_admin_dashboard_screen.dart';
@@ -34,21 +35,34 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
       final username = _usernameController.text.trim().toLowerCase();
       final password = _passwordController.text.trim();
 
-      // Look up admin by username in Firestore
-      final query = await FirebaseFirestore.instance
-          .collection('admins')
-          .where('username', isEqualTo: username)
-          .limit(1)
-          .get();
-
-      if (query.docs.isEmpty) {
+      // Ask the server for the sign-in email (the admins list is not public)
+      final res = await FirebaseFunctions.instanceFor(region: 'asia-south1')
+          .httpsCallable('adminEmail')
+          .call({'username': username});
+      final found = (res.data as Map)['found'] == true;
+      final email = ((res.data as Map)['email'] ?? '').toString();
+      if (!found || email.isEmpty) {
         setState(() { _isLoading = false; _errorMessage = 'Username not found.'; });
         return;
       }
 
-      final adminDoc = query.docs.first;
-      final adminData = adminDoc.data();
-      final email = adminData['email'] as String;
+      // Sign in with Firebase Auth
+      final cred = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      // Now signed in: read this admin's own record
+      final adminDoc = await FirebaseFirestore.instance
+          .collection('admins')
+          .doc(cred.user!.uid)
+          .get();
+      if (!adminDoc.exists) {
+        await FirebaseAuth.instance.signOut();
+        setState(() { _isLoading = false; _errorMessage = 'This account is not an admin.'; });
+        return;
+      }
+      final adminData = adminDoc.data()!;
       final role = adminData['role'] as String? ?? 'admin';
       final isTempPassword = adminData['isTempPassword'] as bool? ?? false;
       final tempPasswordExpiry = adminData['tempPasswordExpiry'] as Timestamp?;
@@ -56,6 +70,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
       // Check if temp password has expired
       if (isTempPassword && tempPasswordExpiry != null) {
         if (DateTime.now().isAfter(tempPasswordExpiry.toDate())) {
+          await FirebaseAuth.instance.signOut();
           setState(() {
             _isLoading = false;
             _errorMessage = 'Your temporary password has expired. Contact Super Admin to reset.';
@@ -63,12 +78,6 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
           return;
         }
       }
-
-      // Sign in with Firebase Auth
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
 
       if (!mounted) return;
 

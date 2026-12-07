@@ -22,26 +22,26 @@ class _AdminGeneralUpdatesScreenState extends State<AdminGeneralUpdatesScreen> {
         SnackBar(content: Text(m), backgroundColor: error ? AppTheme.error : AppTheme.success));
   }
 
-  Future<String?> _askTitle({String initial = '', bool forNew = true}) {
+  Future<String?> _askTitle({String initial = '', bool forNew = true, bool video = false}) {
     final c = TextEditingController(text: initial);
     return showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(forNew ? 'Photo title (optional)' : 'Edit title'),
+        title: Text(forNew ? (video ? 'Video title (optional)' : 'Photo title (optional)') : 'Edit title'),
         content: TextField(
           controller: c,
           autofocus: true,
           maxLength: 80,
           decoration: InputDecoration(
-              hintText: 'Shown on the photo',
-              helperText: forNew ? 'Applies to all photos you pick next. Leave empty for none.' : 'Leave empty to remove the title.'),
+              hintText: video ? 'Shown on the video' : 'Shown on the photo',
+              helperText: forNew ? (video ? 'Applies to the video you pick next. Leave empty for none.' : 'Applies to all photos you pick next. Leave empty for none.') : 'Leave empty to remove the title.'),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
           FilledButton(
               onPressed: () => Navigator.pop(ctx, c.text),
               style: FilledButton.styleFrom(backgroundColor: AppTheme.navy),
-              child: Text(forNew ? 'Choose photos' : 'Save')),
+              child: Text(forNew ? (video ? 'Choose video' : 'Choose photos') : 'Save')),
         ],
       ),
     );
@@ -70,7 +70,7 @@ class _AdminGeneralUpdatesScreenState extends State<AdminGeneralUpdatesScreen> {
   }
 
   Future<void> _uploadVideo() async {
-    final title = await _askTitle();
+    final title = await _askTitle(video: true);
     if (title == null) return;
     setState(() { _busy = true; _progress = 'Choose a video (max 100 MB)...'; });
     try {
@@ -178,11 +178,14 @@ class _AdminGeneralUpdatesScreenState extends State<AdminGeneralUpdatesScreen> {
                         child: ClipRRect(
                             borderRadius: BorderRadius.circular(10),
                             child: GeneralUpdatesService.isVideo(photos[i])
-                                ? Container(
-                                    color: const Color(0xFF3F1D63),
-                                    child: const Center(
+                                ? Stack(fit: StackFit.expand, children: [
+                                    (photos[i]['thumbUrl'] ?? '').toString().isNotEmpty
+                                        ? networkPhoto(photos[i]['thumbUrl'].toString())
+                                        : Container(color: const Color(0xFF3F1D63)),
+                                    const Center(
                                         child: Icon(Icons.play_circle_fill_rounded,
-                                            size: 44, color: Color(0xFFFFC107))))
+                                            size: 44, color: Color(0xFFFFC107))),
+                                  ])
                                 : networkPhoto(photos[i]['url'].toString())),
                       ),
                       if ((photos[i]['title'] ?? '').toString().isNotEmpty)

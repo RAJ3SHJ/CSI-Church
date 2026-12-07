@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:image_picker/image_picker.dart';
+import 'video_thumb.dart';
 
 /// General Updates: photos shown as a slideshow on the front page.
 /// One Firestore doc per item in `generalupdates`: {url, path, createdAt, title?, type?}.
@@ -72,10 +73,26 @@ class GeneralUpdatesService {
     });
     await task;
     final url = await ref.getDownloadURL();
+    // thumbnail: a frame grabbed from the video (best effort)
+    String? thumbUrl, thumbPath;
+    try {
+      final tb = await videoThumbnail(bytes, ct);
+      if (tb != null) {
+        thumbPath = 'gallery/general/${DateTime.now().microsecondsSinceEpoch}_thumb.jpg';
+        final tr = FirebaseStorage.instance.ref(thumbPath);
+        await tr.putData(tb, SettableMetadata(contentType: 'image/jpeg'));
+        thumbUrl = await tr.getDownloadURL();
+      }
+    } catch (_) {
+      thumbUrl = null;
+      thumbPath = null;
+    }
     await col.add({
       'url': url,
       'path': path,
       'type': 'video',
+      if (thumbUrl != null) 'thumbUrl': thumbUrl,
+      if (thumbPath != null) 'thumbPath': thumbPath,
       'createdAt': FieldValue.serverTimestamp(),
       if (title.trim().isNotEmpty) 'title': title.trim(),
     });
@@ -91,6 +108,11 @@ class GeneralUpdatesService {
     try {
       await FirebaseStorage.instance.ref((photo['path'] ?? '').toString()).delete();
     } catch (_) {}
+    if ((photo['thumbPath'] ?? '').toString().isNotEmpty) {
+      try {
+        await FirebaseStorage.instance.ref(photo['thumbPath'].toString()).delete();
+      } catch (_) {}
+    }
     await col.doc(photo['id'].toString()).delete();
   }
 }

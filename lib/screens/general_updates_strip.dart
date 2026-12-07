@@ -73,15 +73,21 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
                             fit: StackFit.expand,
                             children: [
                               GeneralUpdatesService.isVideo(photos[idx])
-                                  ? Container(
-                                      decoration: const BoxDecoration(
-                                          gradient: LinearGradient(
-                                              begin: Alignment.topLeft,
-                                              end: Alignment.bottomRight,
-                                              colors: [Color(0xFF7A4BA3), Color(0xFF3F1D63)])),
-                                      child: const Center(
-                                          child: Icon(Icons.play_circle_fill_rounded,
-                                              size: 72, color: Color(0xFFFFC107))),
+                                  ? Stack(
+                                      fit: StackFit.expand,
+                                      children: [
+                                        (photos[idx]['thumbUrl'] ?? '').toString().isNotEmpty
+                                            ? networkPhoto(photos[idx]['thumbUrl'].toString())
+                                            : Container(
+                                                decoration: const BoxDecoration(
+                                                    gradient: LinearGradient(
+                                                        begin: Alignment.topLeft,
+                                                        end: Alignment.bottomRight,
+                                                        colors: [Color(0xFF7A4BA3), Color(0xFF3F1D63)]))),
+                                        const Center(
+                                            child: Icon(Icons.play_circle_fill_rounded,
+                                                size: 72, color: Color(0xFFFFC107))),
+                                      ],
                                     )
                                   : networkPhoto(photos[idx]['url'].toString()),
                               if ((photos[idx]['title'] ?? '').toString().trim().isNotEmpty)

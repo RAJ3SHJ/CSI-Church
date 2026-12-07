@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../services/general_updates_service.dart';
 import '../../theme/app_theme.dart';
 import '../event_gallery_screen.dart';
+import '../video_player_screen.dart';
 
 /// Admin master: add many photos at once to the front-page General Updates slideshow.
 class AdminGeneralUpdatesScreen extends StatefulWidget {
@@ -68,11 +69,30 @@ class _AdminGeneralUpdatesScreenState extends State<AdminGeneralUpdatesScreen> {
     if (mounted) setState(() { _busy = false; _progress = ''; });
   }
 
+  Future<void> _uploadVideo() async {
+    final title = await _askTitle();
+    if (title == null) return;
+    setState(() { _busy = true; _progress = 'Choose a video (max 100 MB)...'; });
+    try {
+      final err = await GeneralUpdatesService.pickAndUploadVideo(
+          title: title,
+          onProgress: (p) { if (mounted) setState(() => _progress = 'Uploading video ${(p * 100).toStringAsFixed(0)}%'); });
+      if (err != null) {
+        _snack(err, error: true);
+      } else if (_progress.startsWith('Uploading')) {
+        _snack('Video added');
+      }
+    } catch (e) {
+      _snack('Upload failed: $e', error: true);
+    }
+    if (mounted) setState(() { _busy = false; _progress = ''; });
+  }
+
   Future<void> _delete(Map<String, dynamic> p) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Delete photo?'),
+        title: const Text('Delete this item?'),
         content: const Text('This removes it from the front page.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
@@ -116,6 +136,13 @@ class _AdminGeneralUpdatesScreenState extends State<AdminGeneralUpdatesScreen> {
                   label: const Text('Add photos'),
                   style: FilledButton.styleFrom(backgroundColor: AppTheme.navy),
                 ),
+                FilledButton.icon(
+                  onPressed: _busy ? null : _uploadVideo,
+                  icon: const Icon(Icons.videocam_outlined),
+                  label: const Text('Add video'),
+                  style: FilledButton.styleFrom(backgroundColor: AppTheme.navy),
+                ),
+                const Text('Video limit: 100 MB', style: TextStyle(fontSize: 12)),
                 if (_progress.isNotEmpty) Text(_progress),
               ],
             ),
@@ -137,10 +164,26 @@ class _AdminGeneralUpdatesScreenState extends State<AdminGeneralUpdatesScreen> {
                     fit: StackFit.expand,
                     children: [
                       GestureDetector(
-                        onTap: () => openPhotoViewer(context, 'General Updates', photos, initial: i),
+                        onTap: () {
+                          if (GeneralUpdatesService.isVideo(photos[i])) {
+                            Navigator.push(context, MaterialPageRoute(
+                                builder: (_) => VideoPlayerScreen(
+                                    url: photos[i]['url'].toString(),
+                                    title: (photos[i]['title'] ?? '').toString())));
+                          } else {
+                            final pics = photos.where((p) => !GeneralUpdatesService.isVideo(p)).toList();
+                            openPhotoViewer(context, 'General Updates', pics, initial: pics.indexOf(photos[i]));
+                          }
+                        },
                         child: ClipRRect(
                             borderRadius: BorderRadius.circular(10),
-                            child: networkPhoto(photos[i]['url'].toString())),
+                            child: GeneralUpdatesService.isVideo(photos[i])
+                                ? Container(
+                                    color: const Color(0xFF3F1D63),
+                                    child: const Center(
+                                        child: Icon(Icons.play_circle_fill_rounded,
+                                            size: 44, color: Color(0xFFFFC107))))
+                                : networkPhoto(photos[i]['url'].toString())),
                       ),
                       if ((photos[i]['title'] ?? '').toString().isNotEmpty)
                         Positioned(

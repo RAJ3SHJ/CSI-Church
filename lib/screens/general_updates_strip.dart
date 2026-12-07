@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/general_updates_service.dart';
 import '../theme/app_theme.dart';
 import 'event_gallery_screen.dart';
+import 'video_player_screen.dart';
 
 /// Front page slideshow of General Updates photos (hidden when there are none).
 class GeneralUpdatesStrip extends StatefulWidget {
@@ -47,7 +48,17 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
           child: Column(
             children: [
               GestureDetector(
-                onTap: () => openPhotoViewer(context, 'General Updates', photos, initial: idx),
+                onTap: () {
+                  final cur = photos[idx];
+                  if (GeneralUpdatesService.isVideo(cur)) {
+                    Navigator.push(context, MaterialPageRoute(
+                        builder: (_) => VideoPlayerScreen(
+                            url: cur['url'].toString(), title: (cur['title'] ?? '').toString())));
+                  } else {
+                    final pics = photos.where((p) => !GeneralUpdatesService.isVideo(p)).toList();
+                    openPhotoViewer(context, 'General Updates', pics, initial: pics.indexOf(cur));
+                  }
+                },
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
                   child: AspectRatio(
@@ -61,7 +72,18 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
                           child: Stack(
                             fit: StackFit.expand,
                             children: [
-                              networkPhoto(photos[idx]['url'].toString()),
+                              GeneralUpdatesService.isVideo(photos[idx])
+                                  ? Container(
+                                      decoration: const BoxDecoration(
+                                          gradient: LinearGradient(
+                                              begin: Alignment.topLeft,
+                                              end: Alignment.bottomRight,
+                                              colors: [Color(0xFF7A4BA3), Color(0xFF3F1D63)])),
+                                      child: const Center(
+                                          child: Icon(Icons.play_circle_fill_rounded,
+                                              size: 72, color: Color(0xFFFFC107))),
+                                    )
+                                  : networkPhoto(photos[idx]['url'].toString()),
                               if ((photos[idx]['title'] ?? '').toString().trim().isNotEmpty)
                                 Positioned(
                                   left: 10,

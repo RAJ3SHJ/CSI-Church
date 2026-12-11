@@ -6,6 +6,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,3 +45,12 @@ jobs:
           name: csi-church-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
+      - name: Publish APK as a download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk CSI-Church.apk
+          gh release create "android-${{ github.run_number }}" CSI-Church.apk \
+            --repo "${{ github.repository }}" --target admin-events-announcements \
+            --prerelease --title "CSI Church Android build ${{ github.run_number }}" \
+            --notes "Installable Android APK for testing. Not from the Play Store."

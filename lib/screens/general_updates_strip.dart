@@ -17,20 +17,44 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
   Timer? _t;
   int _i = 0;
   int _n = 0;
+  final PageController _pc = PageController();
 
   @override
   void initState() {
     super.initState();
     _t = Timer.periodic(const Duration(seconds: 4), (_) {
-      if (mounted && _n > 1) setState(() => _i = (_i + 1) % _n);
+      if (mounted && _n > 1 && _pc.hasClients) {
+        final next = (_i + 1) % _n;
+        if (next == 0) {
+          _pc.jumpToPage(0);
+        } else {
+          _pc.animateToPage(next, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
+        }
+      }
     });
   }
 
   @override
   void dispose() {
     _t?.cancel();
+    _pc.dispose();
     super.dispose();
   }
+
+  void _go(int to, int n) {
+    if (!_pc.hasClients) return;
+    _pc.animateToPage((to + n) % n, duration: const Duration(milliseconds: 350), curve: Curves.easeInOut);
+  }
+
+  Widget _arrow(IconData ic, VoidCallback f) => GestureDetector(
+        onTap: f,
+        child: Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(color: Colors.black.withOpacity(0.35), shape: BoxShape.circle),
+          child: Icon(ic, color: Colors.white, size: 28),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -47,37 +71,37 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
           padding: const EdgeInsets.fromLTRB(14, 6, 14, 14),
           child: Column(
             children: [
-              GestureDetector(
-                onTap: () {
-                  final cur = photos[idx];
-                  if (GeneralUpdatesService.isVideo(cur)) {
-                    Navigator.push(context, MaterialPageRoute(
-                        builder: (_) => VideoPlayerScreen(
-                            url: cur['url'].toString(), title: (cur['title'] ?? '').toString())));
-                  } else {
-                    final pics = photos.where((p) => !GeneralUpdatesService.isVideo(p)).toList();
-                    openPhotoViewer(context, 'General Updates', pics, initial: pics.indexOf(cur));
-                  }
-                },
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: AspectRatio(
-                    aspectRatio: 16 / 9,
-                    child: Container(
-                      color: Colors.white,
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 700),
-                        child: SizedBox.expand(
-                          key: ValueKey(photos[idx]['id']),
-                          child: Stack(
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Stack(
+                    children: [
+                      PageView.builder(
+                        controller: _pc,
+                        itemCount: photos.length,
+                        onPageChanged: (v) => setState(() => _i = v),
+                        itemBuilder: (context, k) => GestureDetector(
+                          onTap: () {
+                            final cur = photos[k];
+                            if (GeneralUpdatesService.isVideo(cur)) {
+                              Navigator.push(context, MaterialPageRoute(
+                                  builder: (_) => VideoPlayerScreen(
+                                      url: cur['url'].toString(), title: (cur['title'] ?? '').toString())));
+                            } else {
+                              final pics = photos.where((p) => !GeneralUpdatesService.isVideo(p)).toList();
+                              openPhotoViewer(context, 'General Updates', pics, initial: pics.indexOf(cur));
+                            }
+                          },
+                          child: Container(color: Colors.white, child: Stack(
                             fit: StackFit.expand,
                             children: [
-                              GeneralUpdatesService.isVideo(photos[idx])
+                              GeneralUpdatesService.isVideo(photos[k])
                                   ? Stack(
                                       fit: StackFit.expand,
                                       children: [
-                                        (photos[idx]['thumbUrl'] ?? '').toString().isNotEmpty
-                                            ? networkPhoto(photos[idx]['thumbUrl'].toString())
+                                        (photos[k]['thumbUrl'] ?? '').toString().isNotEmpty
+                                            ? networkPhoto(photos[k]['thumbUrl'].toString())
                                             : Container(
                                                 decoration: const BoxDecoration(
                                                     gradient: LinearGradient(
@@ -89,8 +113,8 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
                                                 size: 72, color: Color(0xFFFFC107))),
                                       ],
                                     )
-                                  : networkPhoto(photos[idx]['url'].toString()),
-                              if ((photos[idx]['title'] ?? '').toString().trim().isNotEmpty)
+                                  : networkPhoto(photos[k]['url'].toString()),
+                              if ((photos[k]['title'] ?? '').toString().trim().isNotEmpty)
                                 Positioned(
                                   left: 10,
                                   bottom: 10,
@@ -104,7 +128,7 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
                                         borderRadius: BorderRadius.circular(6),
                                       ),
                                       child: Text(
-                                        photos[idx]['title'].toString().trim(),
+                                        photos[k]['title'].toString().trim(),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
@@ -116,10 +140,14 @@ class _GeneralUpdatesStripState extends State<GeneralUpdatesStrip> {
                                   ),
                                 ),
                             ],
-                          ),
+                          ),),
                         ),
                       ),
-                    ),
+                      if (photos.length > 1) ...[
+                        Positioned(left: 4, top: 0, bottom: 0, child: Center(child: _arrow(Icons.chevron_left_rounded, () => _go(idx - 1, photos.length)))),
+                        Positioned(right: 4, top: 0, bottom: 0, child: Center(child: _arrow(Icons.chevron_right_rounded, () => _go(idx + 1, photos.length)))),
+                      ],
+                    ],
                   ),
                 ),
               ),

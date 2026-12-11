@@ -77,7 +77,7 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
             ? 'Too many attempts. Please try again after some time.'
             : e.code == 'invalid-phone-number'
                 ? 'That phone number is not valid.'
-                : 'Could not send the OTP (${e.code}). Please try again.';
+                : 'Could not send the OTP (${e.code}: ${(e.message ?? '').split('.').first}). Please try again.';
       });
     } catch (e) {
       setState(() {

@@ -373,7 +373,7 @@ class LandingScreen extends StatelessWidget {
         children: [
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+            padding: EdgeInsets.fromLTRB(16, MediaQuery.of(context).padding.top + 24, 16, 10),
             // colours sampled from the top edge of the banner so the two blend
             decoration: const BoxDecoration(
               gradient: LinearGradient(colors: [

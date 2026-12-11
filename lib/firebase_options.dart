@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyA37Yn0AGnZYb-P2MDiG1WaW8PcTxmCZVg',
-    appId: '1:98695526673:android:8ed49b0db59ee290b174b0',
+    appId: '1:98695526673:android:283d2647901d2dc5b174b0',
     messagingSenderId: '98695526673',
     projectId: 'templeapp-cf43e',
     storageBucket: 'templeapp-cf43e.firebasestorage.app',

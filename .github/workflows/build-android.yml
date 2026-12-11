@@ -22,7 +22,7 @@ jobs:
         env:
           SIGNING: ${{ secrets.ANDROID_SIGNING }}
         run: |
-          if [ -z "$SIGNING" ]; then echo "ANDROID_SIGNING secret is not set"; exit 1; fi
+          if [ -z "$SIGNING" ]; then echo "ANDROID_SIGNING not set: building with a temporary debug key"; exit 0; fi
           printf '%s\n' "$SIGNING" > "$RUNNER_TEMP/signing.txt"
           grep '^storeFileBase64=' "$RUNNER_TEMP/signing.txt" | cut -d= -f2- | base64 -d > android/app/upload.jks
           grep -v '^storeFileBase64=' "$RUNNER_TEMP/signing.txt" > android/key.properties

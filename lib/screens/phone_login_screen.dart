@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -21,6 +22,7 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
   final _phone = TextEditingController();
   final _otp = TextEditingController();
   ConfirmationResult? _confirmation;
+  String? _verificationId;
   String? _e164;
   bool _busy = false;
   String? _error;
@@ -64,12 +66,42 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
         });
         return;
       }
-      final result = await FirebaseAuth.instance.signInWithPhoneNumber(e164);
-      setState(() {
-        _confirmation = result;
-        _e164 = e164;
-        _busy = false;
-      });
+      if (kIsWeb) {
+        final result = await FirebaseAuth.instance.signInWithPhoneNumber(e164);
+        setState(() {
+          _confirmation = result;
+          _e164 = e164;
+          _busy = false;
+        });
+      } else {
+        await FirebaseAuth.instance.verifyPhoneNumber(
+          phoneNumber: e164,
+          timeout: const Duration(seconds: 60),
+          verificationCompleted: (_) {},
+          verificationFailed: (e) {
+            if (!mounted) return;
+            setState(() {
+              _busy = false;
+              _error = e.code == 'too-many-requests'
+                  ? 'Too many attempts. Please try again after some time.'
+                  : e.code == 'invalid-phone-number'
+                      ? 'That phone number is not valid.'
+                      : 'Could not send the OTP (${e.code}: ${(e.message ?? '').split('.').first}). Please try again.';
+            });
+          },
+          codeSent: (id, _) {
+            if (!mounted) return;
+            setState(() {
+              _verificationId = id;
+              _e164 = e164;
+              _busy = false;
+            });
+          },
+          codeAutoRetrievalTimeout: (id) {
+            if (mounted && _verificationId != null) _verificationId = id;
+          },
+        );
+      }
     } on FirebaseAuthException catch (e) {
       setState(() {
         _busy = false;
@@ -98,13 +130,19 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
       _error = null;
     });
     try {
-      await _confirmation!.confirm(code);
+      if (_verificationId != null) {
+        await FirebaseAuth.instance.signInWithCredential(
+            PhoneAuthProvider.credential(verificationId: _verificationId!, smsCode: code));
+      } else {
+        await _confirmation!.confirm(code);
+      }
       final members = await MemberSession.membersForPhone(_e164!);
       if (members.isEmpty) {
         await FirebaseAuth.instance.signOut();
         setState(() {
           _busy = false;
           _confirmation = null;
+          _verificationId = null;
           _error = 'This phone number is not verified. Please contact the church admin.';
         });
         return;
@@ -117,6 +155,7 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
           setState(() {
             _busy = false;
             _confirmation = null;
+          _verificationId = null;
           });
           return;
         }
@@ -169,7 +208,7 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final otpStep = _confirmation != null;
+    final otpStep = _confirmation != null || _verificationId != null;
     return Scaffold(
       backgroundColor: AppTheme.background,
       body: Column(
@@ -285,6 +324,7 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
                             ? null
                             : () => setState(() {
                                   _confirmation = null;
+          _verificationId = null;
                                   _otp.clear();
                                   _error = null;
                                 }),

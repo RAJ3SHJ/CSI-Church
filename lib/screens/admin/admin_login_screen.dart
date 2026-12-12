@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -130,7 +131,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
   @override
   Widget build(BuildContext context) {
     final isDesktop = MediaQuery.of(context).size.width > 768;
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.navy,
       body: isDesktop ? _buildDesktopLayout() : _buildMobileLayout(),
     );
@@ -142,7 +143,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
         _buildMobileHeader(),
         Expanded(
           child: Container(
-            color: AppTheme.background,
+            color: Colors.transparent,
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: _buildForm(),
@@ -155,7 +156,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
 
   Widget _buildMobileHeader() {
     return Container(
-      color: AppTheme.navy,
+      decoration: kBrandHeaderDecoration,
       padding: EdgeInsets.only(
         top: MediaQuery.of(context).padding.top + 32,
         bottom: 28, left: 24, right: 24,
@@ -187,7 +188,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
         Expanded(
           flex: 2,
           child: Container(
-            color: AppTheme.navy,
+            decoration: kBrandHeaderDecoration,
             child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -214,7 +215,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
         Expanded(
           flex: 3,
           child: Container(
-            color: AppTheme.background,
+            color: Colors.transparent,
             child: Center(
               child: Container(
                 width: 420,
@@ -380,12 +381,12 @@ class _ChangeAdminPasswordScreenState extends State<ChangeAdminPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [
           Container(
-            color: AppTheme.navy,
+            decoration: kBrandHeaderDecoration,
             padding: EdgeInsets.only(
               top: MediaQuery.of(context).padding.top + 32,
               bottom: 28, left: 24, right: 24,

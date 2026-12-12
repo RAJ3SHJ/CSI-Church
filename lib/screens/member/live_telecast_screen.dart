@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 
@@ -34,7 +35,7 @@ class _LiveTelecastScreenState extends State<LiveTelecastScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [

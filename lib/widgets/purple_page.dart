@@ -140,3 +140,69 @@ class PurpleWavePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter old) => false;
 }
+
+/// Same as Scaffold, but paints the front-page lavender backdrop behind it.
+class BackdropScaffold extends StatelessWidget {
+  final PreferredSizeWidget? appBar;
+  final Widget? body;
+  final Widget? bottomNavigationBar;
+  final Widget? floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final bool? resizeToAvoidBottomInset;
+  final bool extendBodyBehindAppBar;
+  final Widget? drawer;
+  final Color? backgroundColor; // ignored: the backdrop is the background
+  const BackdropScaffold({
+    super.key,
+    this.appBar,
+    this.body,
+    this.bottomNavigationBar,
+    this.floatingActionButton,
+    this.floatingActionButtonLocation,
+    this.resizeToAvoidBottomInset,
+    this.extendBodyBehindAppBar = false,
+    this.drawer,
+    this.backgroundColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        const Positioned.fill(child: PurpleBackdrop()),
+        Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: appBar,
+          body: body,
+          bottomNavigationBar: bottomNavigationBar,
+          floatingActionButton: floatingActionButton,
+          floatingActionButtonLocation: floatingActionButtonLocation,
+          resizeToAvoidBottomInset: resizeToAvoidBottomInset,
+          extendBodyBehindAppBar: extendBodyBehindAppBar,
+          drawer: drawer,
+        ),
+      ],
+    );
+  }
+}
+
+/// Deep-purple gradient used for cards/tiles/headers (front-page look).
+const BoxDecoration kBrandHeaderDecoration = BoxDecoration(
+  gradient: LinearGradient(colors: [
+    Color(0xFF4A0288), Color(0xFF430373), Color(0xFF410672), Color(0xFF400674), Color(0xFF3B076C),
+  ]),
+);
+
+BoxDecoration deepCard({double radius = 16}) => BoxDecoration(
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: AppTheme.brandGradient,
+      ),
+      borderRadius: BorderRadius.circular(radius),
+      boxShadow: [
+        BoxShadow(color: const Color(0xFF3F1D63).withValues(alpha: 0.28), blurRadius: 10, offset: const Offset(0, 4)),
+      ],
+    );
+
+const Color kGold = Color(0xFFFFC107);

@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import '../../services/push_service.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -163,7 +164,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       {'icon': Icons.phone_outlined, 'title': 'Contact Church', 'color': AppTheme.navy},
     ];
 
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: IndexedStack(
         index: _currentIndex,
@@ -194,7 +195,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Widget _buildHeader(BuildContext context, String name, String memberId) {
     return Container(
-      color: AppTheme.navy,
+      decoration: kBrandHeaderDecoration,
       padding: EdgeInsets.only(
         top: MediaQuery.of(context).padding.top + 16,
         bottom: 24, left: 20, right: 20,
@@ -245,13 +246,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppTheme.white,
+        gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: AppTheme.brandGradient),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.border),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 8, offset: const Offset(0, 2)),
-        ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -262,12 +258,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: AppTheme.navyLight,
+                color: Colors.white.withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Text('View Monthly Subscription',
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
-                      color: AppTheme.navy)),
+                      color: kGold)),
             ),
           ),
         ],
@@ -283,7 +279,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         children: [
           const Text('SERVICES',
               style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
-                  color: AppTheme.textSecondary, letterSpacing: 0.8)),
+                  color: AppTheme.navy, letterSpacing: 0.8)),
           const SizedBox(height: 12),
           GridView.builder(
             shrinkWrap: true,
@@ -301,9 +297,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 onTap: () => _onServiceTap(service['title'] as String),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: AppTheme.white,
+                    gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: AppTheme.brandGradient),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppTheme.border),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -311,11 +306,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       Container(
                         width: 32, height: 32,
                         decoration: BoxDecoration(
-                          color: AppTheme.navyLight,
+                          color: Colors.white.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(9),
                         ),
                         child: Icon(service['icon'] as IconData,
-                            size: 16, color: AppTheme.navy),
+                            size: 16, color: kGold),
                       ),
                       const SizedBox(height: 6),
                       Text(service['title'] as String,
@@ -323,7 +318,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           maxLines: 2,
                           style: const TextStyle(fontSize: 11,
                               fontWeight: FontWeight.w500,
-                              color: AppTheme.textPrimary)),
+                              color: Colors.white)),
                     ],
                   ),
                 ),

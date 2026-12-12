@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -47,7 +48,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(
+      return const BackdropScaffold(
         backgroundColor: AppTheme.background,
         body: Center(child: CircularProgressIndicator(color: AppTheme.navy)),
       );
@@ -68,7 +69,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       joinedDate = '${_monthName(dt.month)} ${dt.year}';
     }
 
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [
@@ -406,7 +407,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [

@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import '../../services/event_photo_service.dart';
 import 'admin_event_photos_screen.dart';
 import 'package:file_selector/file_selector.dart';
@@ -411,7 +412,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: AppTheme.navy,

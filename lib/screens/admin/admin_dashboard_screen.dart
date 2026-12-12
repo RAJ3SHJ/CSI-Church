@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'admin_pastors_screen.dart';
 import 'admin_front_page_screen.dart';
 import 'admin_general_updates_screen.dart';
@@ -151,7 +152,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final isDesktop = MediaQuery.of(context).size.width > 768;
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: isDesktop ? _buildDesktopLayout() : _buildMobileLayout(),
     );
@@ -170,7 +171,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
   Widget _buildMobileHeader() {
     return Container(
-      color: AppTheme.navy,
+      decoration: kBrandHeaderDecoration,
       padding: EdgeInsets.only(
         top: MediaQuery.of(context).padding.top + 10,
         bottom: 16, left: 16, right: 16,
@@ -281,7 +282,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
     return Container(
       width: 220,
-      color: AppTheme.navy,
+      decoration: kBrandHeaderDecoration,
       child: Column(
         children: [
           Container(
@@ -464,9 +465,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         return Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: AppTheme.white,
+            gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: AppTheme.brandGradient),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppTheme.border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -474,15 +474,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               Container(
                 width: 34, height: 34,
                 decoration: BoxDecoration(
-                    color: AppTheme.navyLight, borderRadius: BorderRadius.circular(10)),
-                child: Icon(stat['icon'] as IconData, size: 18, color: AppTheme.navy),
+                    color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(10)),
+                child: Icon(stat['icon'] as IconData, size: 18, color: kGold),
               ),
               const Spacer(),
               Text(stat['value'] as String,
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppTheme.navy)),
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white)),
               const SizedBox(height: 2),
               Text(stat['label'] as String,
-                  style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                  style: const TextStyle(fontSize: 12, color: Color(0xFFE6D8F6))),
             ],
           ),
         );
@@ -547,23 +547,22 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppTheme.white,
+              gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: AppTheme.brandGradient),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.border),
             ),
             child: Row(
               children: [
                 Container(
                   width: 36, height: 36,
                   decoration: BoxDecoration(
-                      color: AppTheme.navyLight, borderRadius: BorderRadius.circular(10)),
-                  child: Icon(action['icon'] as IconData, size: 18, color: AppTheme.navy),
+                      color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(10)),
+                  child: Icon(action['icon'] as IconData, size: 18, color: kGold),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(action['label'] as String,
                       style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
-                          color: AppTheme.textPrimary)),
+                          color: Colors.white)),
                 ),
                 if (action['label'] == 'Prayer Requests') const PrayerUnreadBadge(),
               ],

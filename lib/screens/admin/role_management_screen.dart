@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 
@@ -124,7 +125,7 @@ class _RoleManagementScreenState extends State<RoleManagementScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [
@@ -345,7 +346,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
   @override
   Widget build(BuildContext context) {
     final enabledCount = _permissions.where((p) => p.isEnabled).length;
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [

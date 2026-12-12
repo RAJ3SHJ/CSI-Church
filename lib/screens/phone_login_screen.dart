@@ -1,3 +1,4 @@
+import '../widgets/purple_page.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -209,12 +210,12 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
   @override
   Widget build(BuildContext context) {
     final otpStep = _confirmation != null || _verificationId != null;
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [
           Container(
-            color: AppTheme.navy,
+            decoration: kBrandHeaderDecoration,
             padding: EdgeInsets.only(
                 top: MediaQuery.of(context).padding.top + 12, bottom: 20, left: 8, right: 24),
             child: Row(

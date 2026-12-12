@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -56,7 +57,7 @@ class _AdminEventPhotosScreenState extends State<AdminEventPhotosScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
         backgroundColor: AppTheme.navy,

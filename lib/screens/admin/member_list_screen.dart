@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../services/member_session.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +44,7 @@ class _MemberListScreenState extends State<MemberListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [
@@ -668,7 +669,7 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [

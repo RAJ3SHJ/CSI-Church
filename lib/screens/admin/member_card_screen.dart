@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -139,7 +140,7 @@ class _MemberCardScreenState extends State<MemberCardScreen> {
   @override
   Widget build(BuildContext context) {
     final cur = CardService.currentFyStart();
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
         backgroundColor: AppTheme.navy,

@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'package:flutter/material.dart';
 import '../../services/front_page_service.dart';
 import '../../services/gallery_service.dart';
@@ -11,7 +12,7 @@ class AdminFrontPageScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
         backgroundColor: AppTheme.navy,
@@ -119,7 +120,7 @@ class _SectionEditorState extends State<_SectionEditor> {
   @override
   Widget build(BuildContext context) {
     final name = FrontPageService.label(widget.sectionKey);
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
         backgroundColor: AppTheme.navy,

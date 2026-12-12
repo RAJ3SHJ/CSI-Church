@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import '../../services/event_photo_service.dart';
 import '../event_gallery_screen.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +58,7 @@ class _EventsScreenState extends State<EventsScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Column(
         children: [

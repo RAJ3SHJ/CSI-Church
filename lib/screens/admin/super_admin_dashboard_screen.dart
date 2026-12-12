@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'admin_pastors_screen.dart';
 import 'admin_front_page_screen.dart';
 import 'admin_general_updates_screen.dart';
@@ -40,7 +41,7 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final isDesktop = MediaQuery.of(context).size.width > 768;
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: isDesktop ? _buildDesktopLayout() : _buildMobileLayout(),
     );
@@ -59,7 +60,7 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
 
   Widget _buildMobileHeader() {
     return Container(
-      color: AppTheme.navy,
+      decoration: kBrandHeaderDecoration,
       padding: EdgeInsets.only(
         top: MediaQuery.of(context).padding.top + 10,
         bottom: 16, left: 16, right: 16,
@@ -161,7 +162,7 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
 
     return Container(
       width: 220,
-      color: AppTheme.navy,
+      decoration: kBrandHeaderDecoration,
       child: Column(
         children: [
           Container(
@@ -318,9 +319,8 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
         return Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: AppTheme.white,
+            gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: AppTheme.brandGradient),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppTheme.border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -335,10 +335,10 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
               ),
               const Spacer(),
               Text(stat['value'] as String,
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppTheme.navy)),
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: kGold)),
               const SizedBox(height: 2),
               Text(stat['label'] as String,
-                  style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                  style: const TextStyle(fontSize: 12, color: Color(0xFFE6D8F6))),
             ],
           ),
         );
@@ -389,9 +389,8 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppTheme.white,
+              gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: AppTheme.brandGradient),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -401,17 +400,17 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
                   children: [
                     Container(
                       width: 36, height: 36,
-                      decoration: BoxDecoration(color: AppTheme.navyLight, borderRadius: BorderRadius.circular(10)),
-                      child: Icon(action['icon'] as IconData, size: 18, color: AppTheme.navy),
+                      decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(10)),
+                      child: Icon(action['icon'] as IconData, size: 18, color: kGold),
                     ),
                     if (action['label'] == 'Prayer Requests') const PrayerUnreadBadge(),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(action['label'] as String,
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.textPrimary)),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white)),
                 Text(action['desc'] as String,
-                    style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
+                    style: const TextStyle(fontSize: 11, color: Color(0xFFE6D8F6))),
               ],
             ),
           ),

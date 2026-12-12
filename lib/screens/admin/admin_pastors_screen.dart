@@ -1,3 +1,4 @@
+import '../../widgets/purple_page.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -208,7 +209,7 @@ class _AdminPastorsScreenState extends State<AdminPastorsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
         backgroundColor: AppTheme.navy,

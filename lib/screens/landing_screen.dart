@@ -25,7 +25,7 @@ class LandingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BackdropScaffold(
       backgroundColor: AppTheme.background,
       body: Stack(children: [
         const Positioned.fill(child: PurpleBackdrop()),

@@ -59,6 +59,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final address = _memberData?['address'] ?? '-';
     final sector = _memberData?['sector'] ?? '';
     final memberId = _memberData?['memberId'] ?? widget.memberId;
+    final dobText = (_memberData?['dateOfBirth'] ?? '').toString();
+    final subNo = (_memberData?['subscriptionNumber'] ?? '').toString();
     final createdAt = _memberData?['createdAt'] as dynamic;
     String joinedDate = '-';
     if (createdAt != null) {
@@ -76,7 +78,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               padding: const EdgeInsets.all(14),
               child: Column(
                 children: [
-                  _buildInfoCard(phone, email, joinedDate, address, sector),
+                  _buildInfoCard(phone, email, joinedDate, address, sector, dobText, subNo),
                   const SizedBox(height: 12),
                   _buildSettingsCard(context),
                   const SizedBox(height: 12),
@@ -133,10 +135,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildInfoCard(String phone, String email, String joinedDate, String address, String sector) {
+  Widget _buildInfoCard(String phone, String email, String joinedDate, String address, String sector, String dob, String subNo) {
     final details = [
       {'icon': Icons.phone_outlined, 'label': 'Phone', 'value': phone},
       {'icon': Icons.mail_outline_rounded, 'label': 'Email', 'value': email},
+      if (dob.isNotEmpty) {'icon': Icons.cake_outlined, 'label': 'Date of Birth', 'value': dob},
+      if (subNo.isNotEmpty) {'icon': Icons.confirmation_number_outlined, 'label': 'Subscription Number', 'value': subNo},
       {'icon': Icons.calendar_today_outlined, 'label': 'Member Since', 'value': joinedDate},
       {'icon': Icons.location_on_outlined, 'label': 'Address', 'value': address},
       if (sector.isNotEmpty)

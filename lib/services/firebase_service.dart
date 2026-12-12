@@ -20,6 +20,7 @@ class FirebaseService {
     String? address,
     String? sector,
     String? dateOfBirth,
+    String? subscriptionNumber,
   }) async {
     final e164 = MemberSession.toE164(phone);
     await _db.collection('members').add({
@@ -32,6 +33,7 @@ class FirebaseService {
       'address': address ?? '',
       'sector': sector ?? '',
       'dateOfBirth': dateOfBirth ?? '',
+      'subscriptionNumber': subscriptionNumber ?? '',
       'role': 'member',
       'isActive': true,
       'createdAt': FieldValue.serverTimestamp(),

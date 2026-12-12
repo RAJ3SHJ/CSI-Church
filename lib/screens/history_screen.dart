@@ -14,7 +14,9 @@ class HistoryScreen extends StatelessWidget {
       child: InteractiveViewer(
         minScale: 1,
         maxScale: 5,
-        child: Center(child: Image.asset('assets/images/history.jpg', fit: BoxFit.contain)),
+        child: Align(
+            alignment: Alignment.topCenter,
+            child: Image.asset('assets/images/history.jpg', fit: BoxFit.contain, alignment: Alignment.topCenter)),
       ),
     );
   }

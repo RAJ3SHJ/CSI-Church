@@ -1,11 +1,23 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../services/member_session.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../../widgets/dob_field.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../theme/app_theme.dart';
 import '../../services/firebase_service.dart';
 import '../../services/member_id_service.dart';
 import 'member_card_screen.dart';
+
+/// True if another member already has this subscription number.
+Future<bool> subscriptionTaken(String number, {String? exceptDocId}) async {
+  final q = await FirebaseFirestore.instance
+      .collection('members')
+      .where('subscriptionNumber', isEqualTo: number)
+      .limit(2)
+      .get();
+  return q.docs.any((d) => d.id != exceptDocId);
+}
 
 // ── MEMBER LIST SCREEN ──
 class MemberListScreen extends StatefulWidget {
@@ -295,6 +307,8 @@ class _MemberListScreenState extends State<MemberListScreen> {
   Future<void> _editMember(String docId, Map<String, dynamic> data) async {
     final name = TextEditingController(text: (data['name'] ?? '').toString());
     final phone = TextEditingController(text: (data['phone'] ?? '').toString());
+    final subNo = TextEditingController(text: (data['subscriptionNumber'] ?? '').toString());
+    final dob = TextEditingController(text: (data['dateOfBirth'] ?? '').toString());
     final formKey = GlobalKey<FormState>();
     bool saving = false;
     final wasVerified = data['phoneVerified'] == true;
@@ -308,6 +322,15 @@ class _MemberListScreenState extends State<MemberListScreen> {
           Future<void> save() async {
             if (!formKey.currentState!.validate()) return;
             setLocal(() => saving = true);
+            if (subNo.text.trim().isNotEmpty &&
+                await subscriptionTaken(subNo.text.trim(), exceptDocId: docId)) {
+              setLocal(() => saving = false);
+              if (!mounted) return;
+              ScaffoldMessenger.of(this.context).showSnackBar(SnackBar(
+                  content: Text('Subscription number ${subNo.text.trim()} is already used by another member'),
+                  backgroundColor: AppTheme.error));
+              return;
+            }
             final newPhone = phone.text.trim();
             final newE164 = MemberSession.toE164(newPhone)!;
             final phoneChanged = newE164 != oldE164;
@@ -317,6 +340,8 @@ class _MemberListScreenState extends State<MemberListScreen> {
               final update = <String, dynamic>{
                 'name': name.text.trim(),
                 'phone': newPhone,
+                'subscriptionNumber': subNo.text.trim(),
+                'dateOfBirth': dob.text.trim(),
               };
               if (phoneChanged) {
                 // A new number must be verified again by an admin.
@@ -376,6 +401,16 @@ class _MemberListScreenState extends State<MemberListScreen> {
                           ? 'Enter a valid 10-digit phone number'
                           : null,
                     ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: subNo,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: const InputDecoration(
+                          labelText: 'Subscription Number (optional)', hintText: 'Numbers only'),
+                    ),
+                    const SizedBox(height: 12),
+                    DobField(controller: dob),
                   ],
                 ),
               ),
@@ -556,6 +591,8 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
   final _emailController = TextEditingController();
   final _addressController = TextEditingController();
   final _sectorController = TextEditingController();
+  final _subNoController = TextEditingController();
+  final _dobController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isSubmitting = false;
   bool _isSubmitted = false;
@@ -581,6 +618,8 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
     _emailController.dispose();
     _addressController.dispose();
     _sectorController.dispose();
+    _subNoController.dispose();
+    _dobController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -590,6 +629,16 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
     setState(() => _isSubmitting = true);
 
     try {
+      if (_subNoController.text.trim().isNotEmpty &&
+          await subscriptionTaken(_subNoController.text.trim())) {
+        if (mounted) {
+          setState(() => _isSubmitting = false);
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text('Subscription number ${_subNoController.text.trim()} is already used by another member'),
+              backgroundColor: AppTheme.error));
+        }
+        return;
+      }
       await FirebaseService.addMember(
         memberId: _generatedMemberId,
         name: _nameController.text.trim(),
@@ -597,6 +646,8 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
         phone: _phoneController.text.trim(),
         address: _addressController.text.trim(),
         sector: _sectorController.text.trim(),
+        subscriptionNumber: _subNoController.text.trim(),
+        dateOfBirth: _dobController.text.trim(),
       );
       if (mounted) {
         setState(() {
@@ -691,6 +742,16 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
                             : 'Enter a valid email or leave it empty';
                       }),
                   const SizedBox(height: 14),
+                  _formField('Subscription Number (optional)', 'Numbers only', _subNoController,
+                      icon: Icons.confirmation_number_outlined,
+                      keyboardType: TextInputType.number,
+                      formatters: [FilteringTextInputFormatter.digitsOnly]),
+                  const SizedBox(height: 14),
+                  const Text('Date of Birth (optional)',
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppTheme.navy)),
+                  const SizedBox(height: 8),
+                  DobField(controller: _dobController, label: ''),
+                  const SizedBox(height: 14),
                   _formField('Address', 'Area, City', _addressController,
                       icon: Icons.location_on_outlined),
                   const SizedBox(height: 14),
@@ -728,7 +789,7 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
   }
 
   Widget _formField(String label, String hint, TextEditingController controller,
-      {IconData? icon, TextInputType? keyboardType, String? Function(String?)? validator}) {
+      {IconData? icon, TextInputType? keyboardType, List<TextInputFormatter>? formatters, String? Function(String?)? validator}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -737,6 +798,7 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
+          inputFormatters: formatters,
           decoration: InputDecoration(
             hintText: hint,
             prefixIcon: icon != null ? Icon(icon, color: AppTheme.navy, size: 20) : null,

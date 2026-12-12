@@ -59,11 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBZh_yLmxr5siNu8zyJLOI3iGc0-1eJtj0',
-    appId: '1:98695526673:ios:1819215ef5589256b174b0',
+    appId: '1:98695526673:ios:aa668360de161398b174b0',
     messagingSenderId: '98695526673',
     projectId: 'templeapp-cf43e',
     storageBucket: 'templeapp-cf43e.firebasestorage.app',
-    iosBundleId: 'com.gracebiblechurch.templeApp',
+    iosBundleId: 'com.csisangareddy.templeApp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(

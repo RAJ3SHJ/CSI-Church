@@ -44,7 +44,8 @@ class LandingScreen extends StatelessWidget {
                 Container(
                   width: double.infinity,
                   color: _lavender,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  // extra bottom space on phones with a home-swipe bar (newer iPhones)
+                  padding: EdgeInsets.only(top: 12, bottom: 12 + MediaQuery.of(context).padding.bottom),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [

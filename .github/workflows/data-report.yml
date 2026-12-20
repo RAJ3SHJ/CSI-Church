@@ -12,7 +12,7 @@ jobs:
         with: { ref: admin-events-announcements }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: mkdir /tmp/r && cd /tmp/r && npm i firebase-admin@12 --silent && cp $GITHUB_WORKSPACE/tools/${SCRIPT:-data_report.js} . && node data_report.js
+      - run: mkdir /tmp/r && cd /tmp/r && npm i firebase-admin@12 --silent && cp $GITHUB_WORKSPACE/tools/*.js . && node ${{ inputs.script }}
         env:
           MODE: ${{ inputs.mode }}
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

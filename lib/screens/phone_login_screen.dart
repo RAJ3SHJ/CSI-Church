@@ -340,16 +340,6 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
                       style: TextStyle(fontSize: 13, color: AppTheme.textSecondary, height: 1.65),
                     ),
                   ),
-                  const SizedBox(height: 32),
-                  Center(
-                    child: TextButton(
-                      onPressed: () => Navigator.push(
-                          context, MaterialPageRoute(builder: (_) => const AdminLoginScreen())),
-                      child: const Text('Admin Sign In →',
-                          style: TextStyle(
-                              color: AppTheme.navy, fontSize: 14, fontWeight: FontWeight.w500)),
-                    ),
-                  ),
                 ],
               ),
             ),

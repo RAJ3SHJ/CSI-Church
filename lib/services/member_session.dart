@@ -5,6 +5,11 @@ import 'package:firebase_auth/firebase_auth.dart';
 /// false = the old Member ID + password screen (kept in the project).
 const bool kPhoneLoginEnabled = true;
 
+/// Switch for money figures on the admin dashboards (This Month, Total
+/// Collected, This Year and the Recent Donations list). false = hidden.
+/// Set to true to bring them back; nothing is deleted.
+const bool kShowAmounts = false;
+
 /// Finds "who is signed in" for members. Members who sign in with a phone
 /// number have a different Firebase user id than their member record, so the
 /// record is found by the verified phone number instead of by uid.

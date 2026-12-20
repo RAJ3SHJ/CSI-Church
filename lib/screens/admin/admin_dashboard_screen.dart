@@ -1,3 +1,4 @@
+import '../../services/member_session.dart';
 import '../../widgets/purple_page.dart';
 import 'admin_pastors_screen.dart';
 import 'admin_front_page_screen.dart';
@@ -411,10 +412,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           _buildSectionLabel('Quick Actions'),
           const SizedBox(height: 10),
           _buildQuickActions(isDesktop: isDesktop),
-          const SizedBox(height: 20),
-          _buildSectionLabel('Recent Donations'),
-          const SizedBox(height: 10),
-          _buildRecentDonations(isDesktop: isDesktop),
+          if (kShowAmounts) ...[
+            const SizedBox(height: 20),
+            _buildSectionLabel('Recent Donations'),
+            const SizedBox(height: 10),
+            _buildRecentDonations(isDesktop: isDesktop),
+          ],
         ],
       ),
     );
@@ -427,7 +430,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   Widget _buildStatsGrid({required bool isDesktop}) {
-    final stats = [
+    final allStats = [
       {
         'label': 'Total Members',
         'value': _isLoadingStats ? '...' : '${_stats['totalMembers']}',
@@ -449,6 +452,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         'icon': Icons.calendar_today_outlined,
       },
     ];
+    final stats = kShowAmounts
+        ? allStats
+        : allStats
+            .where((x) => !const {'This Month', 'Total Collected', 'This Year'}.contains(x['label']))
+            .toList();
 
     return GridView.builder(
       shrinkWrap: true,

@@ -1,3 +1,4 @@
+import '../../services/member_session.dart';
 import '../../widgets/purple_page.dart';
 import 'admin_pastors_screen.dart';
 import 'admin_front_page_screen.dart';
@@ -298,12 +299,17 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen> {
   }
 
   Widget _buildStatsGrid({required bool isDesktop}) {
-    final stats = [
+    final allStats = [
       {'label': 'Total Members', 'value': '2,847', 'icon': Icons.people_outline, 'color': AppTheme.navy},
       {'label': 'Total Collected', 'value': '₹48.2L', 'icon': Icons.account_balance_outlined, 'color': AppTheme.success},
       {'label': 'Active Admins', 'value': '6', 'icon': Icons.admin_panel_settings_outlined, 'color': AppTheme.navyMid},
       {'label': 'This Month', 'value': '₹3.4L', 'icon': Icons.calendar_today_outlined, 'color': AppTheme.gold},
     ];
+    final stats = kShowAmounts
+        ? allStats
+        : allStats
+            .where((x) => !const {'This Month', 'Total Collected', 'This Year'}.contains(x['label']))
+            .toList();
 
     return GridView.builder(
       shrinkWrap: true,

@@ -1,0 +1,13 @@
+name: Data report (read-only)
+on: workflow_dispatch
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: admin-events-announcements }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: mkdir /tmp/r && cd /tmp/r && npm i firebase-admin@12 --silent && cp $GITHUB_WORKSPACE/tools/data_report.js . && node data_report.js
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

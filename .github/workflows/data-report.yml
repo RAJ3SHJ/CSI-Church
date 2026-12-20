@@ -1,5 +1,9 @@
 name: Data report (read-only)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      script: { default: data_report.js }
+      mode: { default: dry }
 jobs:
   report:
     runs-on: ubuntu-latest
@@ -8,6 +12,7 @@ jobs:
         with: { ref: admin-events-announcements }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: mkdir /tmp/r && cd /tmp/r && npm i firebase-admin@12 --silent && cp $GITHUB_WORKSPACE/tools/data_report.js . && node data_report.js
+      - run: mkdir /tmp/r && cd /tmp/r && npm i firebase-admin@12 --silent && cp $GITHUB_WORKSPACE/tools/${SCRIPT:-data_report.js} . && node data_report.js
         env:
+          MODE: ${{ inputs.mode }}
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
